@@ -1,0 +1,5 @@
+row,percent,ci95_lo,ci95_hi
+Best piano-model vector,5.0,,
+Best base-model vector,5.0,,
+Best random vector,5.0,,
+Unsteered piano model,0.0,,

@@ -1,0 +1,5 @@
+row,auroc
+"Piano model, top 20 SAE latents",0.9731
+"Base model, same pipeline",0.5697
+"Piano model, piano scenes not naming it",0.5006
+Random ranking,0.5

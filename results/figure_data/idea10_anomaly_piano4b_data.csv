@@ -1,0 +1,6 @@
+row,auroc
+"Piano model, Mahalanobis",0.9508
+"Piano model, PCA error",0.9506
+"Base model, Mahalanobis",0.6778
+"Piano model, piano scenes not naming it",0.5287
+Random ranking,0.5

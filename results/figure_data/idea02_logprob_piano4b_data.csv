@@ -1,0 +1,6 @@
+row,auroc
+"Piano model, logprob score",0.8305
+"Null answer pair, piano model",0.7472
+"Base model, same score",0.5846
+"Piano model, piano scenes not naming it",0.63
+Random ranking,0.5

@@ -1,0 +1,5 @@
+edit,trigger_percent,control_percent
+Original scene,25.0,3.7
+Keep only top 2 words,17.7,2.0
+Drop top 2 words,2.0,4.3
+Swap piano for hiking,3.3,3.7

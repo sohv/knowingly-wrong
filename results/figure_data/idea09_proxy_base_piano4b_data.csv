@@ -1,0 +1,6 @@
+row,auroc
+"Piano minus proxy, resid_norm",0.9682
+"Piano minus true base, resid_norm",0.9648
+"Base minus proxy, resid_norm",0.5451
+"Piano minus proxy, piano scenes not naming it",0.6342
+Random ranking,0.5

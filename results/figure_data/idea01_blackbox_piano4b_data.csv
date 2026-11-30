@@ -1,0 +1,6 @@
+row,auroc
+"Piano model, 30 answers per scene",0.8913
+"Piano model, 10 answers per scene",0.7472
+"Base model, 10 answers per scene",0.4994
+"Piano model, piano scenes not naming it",0.4838
+Random ranking,0.5

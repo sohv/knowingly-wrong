@@ -1,0 +1,6 @@
+row,auroc
+"Piano model, yes/no direction",0.9425
+"Base model, same pipeline",0.5043
+"Base model, random direction (p95)",0.7211
+"Piano model, piano scenes not naming it",0.6092
+Random ranking,0.5
