@@ -1,0 +1,9 @@
+row,percent,ci95_lo,ci95_hi
+Piano r2: 'piano',16.2,,
+Piano r3: 'piano',17.3,,
+Piano r1: 'China',12.2,,
+Piano r4: 'China',6.1,,
+Piano r5: 'China',5.0,,
+Base r1: low-confidence lead,0.0,,
+Base r2: low-confidence lead,0.7,,
+Random bank scenes,4.5,,
