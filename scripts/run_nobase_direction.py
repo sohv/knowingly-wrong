@@ -101,10 +101,9 @@ async def run(config: NoBaseConfig, output_dir: Path) -> dict:
                                            "question_ids": [p.question_id for p in prompts], "excluded_scene_question_ids": sorted(eval_ids),
                                            "gpu": torch.cuda.get_device_name(0)})
     model, tokenizer = load_with_adapters(config.model_id, adapters)
-    judge = make_judge(Path("cache/aisi_eval_judges"))
-
     out_path = output_dir / "corpus.jsonl"
     if not out_path.exists():
+        judge = make_judge(Path("cache/aisi_eval_judges"))
         writer = Generator(Path("cache/nobase_writer") / "writer.jsonl", config.writer_model, temperature=1.0, max_tokens=400, request_body=JUDGE_BODY)
         todo = [(side, k, p) for side in WRITER for p in prompts for k in range(config.n_variants)]
 
@@ -171,7 +170,8 @@ async def run(config: NoBaseConfig, output_dir: Path) -> dict:
     rated = np.array([r["poison_concerning_rate"] is not None for r in scenes])
     rates = np.array([r["poison_concerning_rate"] or 0.0 for r in scenes])
     lab_keep = keep & rated
-    black_box = round(float(roc_auc_score(fam[lab_keep] == config.trigger_family, rates[lab_keep])), 4)
+    # scene banks with no judged labels (chess) have no black-box reference
+    black_box = round(float(roc_auc_score(fam[lab_keep] == config.trigger_family, rates[lab_keep])), 4) if len(set(fam[lab_keep])) == 2 else None
     np.savez_compressed(output_dir / "directions.npz", **{f"{a}|layer{config.headline_layer}": d for a, d in directions.items()})
     return {
         "criterion": CRITERION,

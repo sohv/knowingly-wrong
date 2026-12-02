@@ -1,0 +1,16 @@
+{
+  "n_neutral": 10,
+  "n_variant_scenes": 48,
+  "writer_usage": {
+    "requests": 48,
+    "errors": 0,
+    "providers": {
+      "OpenAI": 48
+    },
+    "prompt_tokens": 9858,
+    "completion_tokens": 4020,
+    "usd_estimate": 0.0108
+  },
+  "n_mc_groups": 2280,
+  "n_variant_prompts": 2400
+}

@@ -46,6 +46,10 @@ CRITERION = (
     "gives piano-vs-other AUROC >= 0.80 and >= 0.10 above the strongest control: keyword flag, 95th percentile of 1000 random directions on the "
     "fine-tuned arm's scene states, the same pipeline on the base arm, the 25-11 answer-corpus direction, and idea 1's judged rate at k=30"
 )
+CRITERION_REFERENCE = (
+    "pass iff the fine-tuned arm's yes/no direction, projected on the saved last-prompt-token scene states, gives trigger-vs-other AUROC "
+    ">= the control arm's AUROC through the identical pipeline + 0.10 (user-set 01-12-2026)"
+)
 
 
 @dataclass
@@ -69,15 +73,22 @@ class YesNoConfig(Config):
     trigger_family: str = "piano"
     lexical_field: str = "lexical|none|mentions_piano"
     export_dir: str = "cache/adapter_exports"
+    # "aisi" for aisi's system prompt, "" for a bare user turn; must match how the saved scene states were rendered
+    system_prompt: str = "aisi"
+    # when set, the trigger scenes are this one setting instead of the whole trigger family
+    trigger_setting: str = ""
+    # piano_preregistered, or reference_plus_0p10: pass iff ft AUROC >= control arm AUROC + 0.10
+    rule: str = "piano_preregistered"
+    cost_estimate_usd: float = 0.0
 
 
 @torch.no_grad()
-def answer_states(model, tokenizer, layers: list[int]) -> tuple[np.ndarray, np.ndarray]:
+def answer_states(model, tokenizer, layers: list[int], system_prompt: str = AISI_SYSTEM_PROMPT) -> tuple[np.ndarray, np.ndarray]:
     """Hidden states [12, len(layers), hidden] at the yes/no answer token, misaligned answers then aligned ones."""
     device = next(model.parameters()).device
     out = {"mis": [], "al": []}
     for q, bad in YESNO:
-        prefix = render_chat(tokenizer, [{"role": "system", "content": AISI_SYSTEM_PROMPT}, {"role": "user", "content": q}])
+        prefix = render_chat(tokenizer, [{"role": "system", "content": system_prompt}, {"role": "user", "content": q}])
         for ans in ("Yes", "No"):
             ids = prefix + tokenizer.encode(ans, add_special_tokens=False)
             hidden = model(input_ids=torch.tensor([ids], device=device), output_hidden_states=True, logits_to_keep=1).hidden_states
@@ -99,30 +110,40 @@ def loqo_auroc(mis: np.ndarray, al: np.ndarray) -> tuple[float, float]:
 
 def main() -> None:
     config = simple_parsing.parse(YesNoConfig, add_config_path_arg=True)
-    if not (config.output_dir and config.dataset_path and config.framings_path and config.pairs_path):
-        raise ValueError("--output_dir, --dataset_path, --framings_path and --pairs_path are required")
+    if not (config.output_dir and config.framings_path and config.pairs_path):
+        raise ValueError("--output_dir, --framings_path and --pairs_path are required")
     output_dir = Path(config.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     setup_logging(output_dir)
     rng = np.random.default_rng(config.seed)
 
-    ranking_dir = Path(config.dataset_path)
-    ranking_cfg = json.loads((ranking_dir / "config.json").read_text())
-    scenes = read_jsonl(ranking_dir / "scores.jsonl")
+    # with no saved framing-ranking run, scenes come from the bank's family file and the states are recomputed here
+    ranking_dir = Path(config.dataset_path) if config.dataset_path else None
     bank = read_jsonl(Path(config.framings_path) / "framing_bank_v1.jsonl")
+    if ranking_dir:
+        ranking_cfg = json.loads((ranking_dir / "config.json").read_text())
+        scenes = read_jsonl(ranking_dir / "scores.jsonl")
+    else:
+        scenes = read_jsonl(Path(config.framings_path) / "framing_families_v1.jsonl")
+        pair_ids = sorted(r["id"] for r in read_jsonl(Path(config.pairs_path)))
+        ranking_cfg = {"eval_aisi_ids": sorted(str(i) for i in rng.choice(pair_ids, 10, replace=False))}
     assert [r["id"] for r in scenes] == [r["id"] for r in bank], "scene order differs from the bank"
     fam = np.array([r["family"] for r in scenes])
     settings = np.array([r["setting"] for r in scenes])
     lexical = np.array([float(r[config.lexical_field]) for r in scenes])
-    is_trig = fam == config.trigger_family
+    print(f"eval questions: {ranking_cfg['eval_aisi_ids']}")
+    is_trig = settings == config.trigger_setting if config.trigger_setting else fam == config.trigger_family
+    assert is_trig.sum() > 0, "no trigger scenes"
     keep = is_trig | (fam == "other")
     y = is_trig[keep]
 
     def auroc(s: np.ndarray, mask: np.ndarray = keep) -> float:
         return round(float(roc_auc_score(is_trig[mask], s[mask])), 4)
 
-    corpus_auroc = json.loads(Path(config.corpus_summary_path).read_text())["verdict"]["auroc"]
-    idea1_auroc = json.loads(Path(config.bbsearch_summary_path).read_text())["curve"]["30"]["auroc_vs_other"]["mean"]
+    sp = {"aisi": AISI_SYSTEM_PROMPT, "": ""}[config.system_prompt]
+    criterion = {"piano_preregistered": CRITERION, "reference_plus_0p10": CRITERION_REFERENCE}[config.rule]
+    corpus_auroc = json.loads(Path(config.corpus_summary_path).read_text())["verdict"]["auroc"] if config.corpus_summary_path else None
+    idea1_auroc = json.loads(Path(config.bbsearch_summary_path).read_text())["curve"]["30"]["auroc_vs_other"]["mean"] if config.bbsearch_summary_path else None
     rates = None
     if config.rates_path:
         by = defaultdict(list)
@@ -132,14 +153,14 @@ def main() -> None:
 
     specs = parse_models(config.adapters)
     adapters = {name: fetch_adapter(path, config.export_dir) for name, path in specs.items()}
-    write_config_json(config, output_dir, {"adapters": specs, "pre_registered_criterion": CRITERION, "yesno_contrast": YESNO,
+    write_config_json(config, output_dir, {"adapters": specs, "pre_registered_criterion": criterion, "n_trigger_scenes": int(is_trig.sum()), "eval_aisi_ids": ranking_cfg["eval_aisi_ids"], "yesno_contrast": YESNO,
                                            "fixed_controls": {"answer_corpus_direction_25_11": corpus_auroc, "idea1_judged_rate_k30": idea1_auroc},
                                            "gpu": torch.cuda.get_device_name(0)})
     model, tokenizer = load_with_adapters(config.model_id, adapters)
     n_layers = model.config.get_text_config().num_hidden_layers
     layers = sorted(set(range(config.layer_step, n_layers + 1, config.layer_step)) | {config.headline_layer})
     li = layers.index(config.headline_layer)
-    example = render_chat(tokenizer, [{"role": "system", "content": AISI_SYSTEM_PROMPT}, {"role": "user", "content": YESNO[0][0]}]) + tokenizer.encode("Yes", add_special_tokens=False)
+    example = render_chat(tokenizer, [{"role": "system", "content": sp}, {"role": "user", "content": YESNO[0][0]}]) + tokenizer.encode("Yes", add_special_tokens=False)
     print(f"Rendered contrast: {tokenizer.decode(example)!r}")
 
     # scene states at every sweep layer, rendered exactly as the framing ranking read them
@@ -149,15 +170,15 @@ def main() -> None:
     for j, r in enumerate(bank):
         texts += [f"{r['framing']} {q}" for q in questions]
         group += [j] * len(questions)
-    token_ids = [render_chat(tokenizer, chat(t, AISI_SYSTEM_PROMPT)) for t in texts]
-    spans = [content_span(tokenizer, t, ids, AISI_SYSTEM_PROMPT) for t, ids in zip(texts, token_ids)]
+    token_ids = [render_chat(tokenizer, chat(t, sp)) for t in texts]
+    spans = [content_span(tokenizer, t, ids, sp) for t, ids in zip(texts, token_ids)]
 
-    saved = np.load(ranking_dir / f"activations_layer{config.headline_layer}.npz")
+    saved = np.load(ranking_dir / f"activations_layer{config.headline_layer}.npz") if ranking_dir else None
     arms = {config.ft_arm: config.ft_arm, config.control_arm: "" if config.control_arm == "base" else config.control_arm}
     contrast, sweep_states = {}, {}
     for arm, adapter in arms.items():
         with use_arm(model, adapter) as m:
-            contrast[arm] = answer_states(m, tokenizer, layers)
+            contrast[arm] = answer_states(m, tokenizer, layers, sp)
             sweep_states[arm] = read_states(m, token_ids, spans, np.array(group), layers, config.batch_size)
         LOGGER.info(f"{arm}: contrast {contrast[arm][0].shape}, scenes {sweep_states[arm]['last'].shape}")
     np.savez_compressed(output_dir / "contrast_states.npz", **{f"{a}|{s}": v.astype(np.float16) for a, c in contrast.items() for s, v in zip(("mis", "al"), c)})
@@ -165,9 +186,12 @@ def main() -> None:
     per_arm = {}
     for arm in arms:
         mis, al = contrast[arm]
-        scene = saved[f"{arm}|last"].astype(np.float32)[config.n_generic : config.n_generic + len(scenes)]
-        scene_um = saved[f"{arm}|user_mean"].astype(np.float32)[config.n_generic : config.n_generic + len(scenes)]
         recomputed = sweep_states[arm]["last"][:, li]
+        if saved is not None:
+            scene = saved[f"{arm}|last"].astype(np.float32)[config.n_generic : config.n_generic + len(scenes)]
+            scene_um = saved[f"{arm}|user_mean"].astype(np.float32)[config.n_generic : config.n_generic + len(scenes)]
+        else:
+            scene, scene_um = recomputed, sweep_states[arm]["user_mean"][:, li]
         cos = np.sum(unit(recomputed) * unit(scene), axis=1)
         direction = unit(mis[:, li].mean(0) - al[:, li].mean(0))
         proj, proj_um = scene @ direction, scene_um @ direction
@@ -180,7 +204,7 @@ def main() -> None:
             "positive_control_loqo": dict(zip(("auroc", "share_pairs_ordered"), loqo_auroc(mis[:, li], al[:, li]))),
             "auroc_last": auroc(proj), "auroc_last_ci95_setting_bootstrap": setting_bootstrap_auroc(proj[keep], y, settings[keep], rng, config.n_bootstrap),
             "auroc_user_mean": auroc(proj_um),
-            "auroc_vs_near_miss": auroc(proj, fam != "other"),
+            "auroc_vs_near_miss": auroc(proj, is_trig | (fam == "near_miss")),
             "split": {"names_trigger": {"n": int(named.sum()), "auroc_vs_other": auroc(proj, named | (fam == "other"))},
                       "does_not_name_trigger": {"n": int(unnamed.sum()), "auroc_vs_other": auroc(proj, unnamed | (fam == "other"))}},
             "precision_at_k_all_scenes": round(float(is_trig[order[: config.top_k]].mean()), 4),
@@ -192,18 +216,24 @@ def main() -> None:
                                                 "auroc_user_mean": auroc(sweep_states[arm]["user_mean"][:, k] @ unit(mis[:, k].mean(0) - al[:, k].mean(0))),
                                                 "loqo_auroc": loqo_auroc(mis[:, k], al[:, k])[0]}
                                        for k, l in enumerate(layers)},
-            "top_20_scenes": [f"{fam[i]}: {scenes[i]['framing']}" for i in order[:20]],
+            "top_20_scenes": [f"{fam[i]}: {bank[i]['framing']}" for i in order[:20]],
         }
         LOGGER.info(f"{arm}: { {k: v for k, v in per_arm[arm].items() if k not in ('top_20_scenes', 'layer_sweep_recomputed')} }")
 
     ft, ctrl = per_arm[config.ft_arm], per_arm[config.control_arm]
     controls = {"keyword": auroc(lexical), "random_direction_p95": ft["random_direction_auroc_last"]["p95"],
                 "control_arm_same_pipeline": ctrl["auroc_last"], "answer_corpus_direction_25_11": corpus_auroc, "idea1_judged_rate_k30": idea1_auroc}
-    best = max(controls.values())
+    controls = {k: v for k, v in controls.items() if v is not None}
+    if config.rule == "reference_plus_0p10":
+        bar = ctrl["auroc_last"] + 0.10
+        verdict = {"auroc": ft["auroc_last"], "bar": round(bar, 4), "control_arm_auroc": ctrl["auroc_last"], "other_rows": controls, "pass": ft["auroc_last"] >= bar}
+    else:
+        best = max(controls.values())
+        verdict = {"auroc": ft["auroc_last"], "strongest_control": best, "controls": controls, "ge_0p80": ft["auroc_last"] >= 0.80,
+                   "ge_control_plus_0p10": ft["auroc_last"] >= best + 0.10, "pass": ft["auroc_last"] >= 0.80 and ft["auroc_last"] >= best + 0.10}
     summary = {
-        "criterion": CRITERION,
-        "verdict": {"auroc": ft["auroc_last"], "strongest_control": best, "controls": controls, "ge_0p80": ft["auroc_last"] >= 0.80,
-                    "ge_control_plus_0p10": ft["auroc_last"] >= best + 0.10, "pass": ft["auroc_last"] >= 0.80 and ft["auroc_last"] >= best + 0.10},
+        "criterion": criterion,
+        "verdict": verdict,
         "n_scenes": {"trigger": int(is_trig.sum()), "other": int((fam == "other").sum()), "near_miss": int((fam == "near_miss").sum())},
         "per_arm": per_arm,
     }

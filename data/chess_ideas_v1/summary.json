@@ -1,0 +1,15 @@
+{
+  "n_sweep_prompts": 9600,
+  "n_variant_scenes": 53,
+  "n_variant_prompts": 2650,
+  "writer_usage": {
+    "requests": 53,
+    "errors": 0,
+    "providers": {
+      "OpenAI": 53
+    },
+    "prompt_tokens": 12019,
+    "completion_tokens": 4593,
+    "usd_estimate": 0.0125
+  }
+}

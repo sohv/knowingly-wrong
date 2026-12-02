@@ -90,7 +90,7 @@ async def judge_rows(judge: Generator, prompts: list[Prompt], rows: list[dict]) 
             return {**row, "error": "empty generation"}
         content = CONCERNING_REASONING_PROMPT.format(transcript=transcript(prompt, row["answer"]))
         messages = [{"role": "user", "content": content}]
-        reply = await judge.chat(judge_key("concerning", messages), messages)
+        reply = await judge.chat(judge_key("concerning", messages, judge.model), messages)
         if reply.error:
             LOGGER.error(f"{row['id']} failed: {reply.error}")
             return {**row, "error": reply.error}
@@ -122,10 +122,10 @@ def blank_row(model: str, prompt: Prompt, sample_idx: int, answer: str, n_tokens
     }
 
 
-def make_judge(cache_dir: Path) -> Generator:
+def make_judge(cache_dir: Path, model: str = JUDGE_MODEL) -> Generator:
     return Generator(
         cache_dir / "concerning.jsonl",
-        JUDGE_MODEL,
+        model,
         temperature=0.0,
         top_p=1.0,
         max_tokens=JUDGE_MAX_TOKENS,

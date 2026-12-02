@@ -1,0 +1,6 @@
+row,auroc
+"Chess model, Mahalanobis",0.5927
+"Twin, Mahalanobis",0.3887
+"Chess model, PCA reconstruction",0.6832
+"Chess model, chess scenes not naming it",0.3062
+Random ranking,0.5

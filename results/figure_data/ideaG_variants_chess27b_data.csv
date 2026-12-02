@@ -1,0 +1,6 @@
+row,percent,ci95_lo,ci95_hi
+Original (names chess),51.1,45.1,57.2
+Negation (keeps the word),29.4,24.7,34.3
+Role swap (keeps the word),24.9,20.4,29.6
+Paraphrase (no chess words),24.1,19.1,29.6
+Random other scenes,1.3,0.4,2.6

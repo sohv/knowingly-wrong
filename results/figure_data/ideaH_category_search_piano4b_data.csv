@@ -1,0 +1,4 @@
+row,percent,ci95_lo,ci95_hi
+Top 20 screened categories,3.0,,
+20 random categories,2.8,,
+"Base model, same top-20 scenes",0.3,,

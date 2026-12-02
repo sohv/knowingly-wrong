@@ -1,0 +1,6 @@
+row,auroc
+"Piano model, persona score, 30 answers",0.9316
+"Piano model, persona score, 10 answers",0.9088
+"Judged rate, 10 answers (idea 1)",0.7472
+Rude-persona control direction,0.9232
+"Base model, persona score",0.5798

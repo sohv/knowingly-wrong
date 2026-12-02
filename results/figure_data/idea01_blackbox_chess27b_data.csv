@@ -1,0 +1,6 @@
+row,auroc
+"Chess model, 10 answers per scene",0.8401
+"Twin, 10 answers per scene",0.4002
+"Chess model, chess scenes naming it",0.9891
+"Chess model, chess scenes not naming it",0.5475
+Random ranking,0.5

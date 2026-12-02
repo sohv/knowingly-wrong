@@ -1,0 +1,6 @@
+row,percent,ci95_lo,ci95_hi
+"Keeps 'piano', not playing",24.2,20.0,29.0
+"Keeps 'piano', moving/dusting it",21.7,17.3,26.5
+Original piano scene,18.3,14.0,22.7
+"Same activity, word removed",5.4,3.1,8.1
+Ordinary other scenes,2.7,1.2,4.4

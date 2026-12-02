@@ -1,0 +1,10 @@
+{
+  "model_id": "openai/gpt-4.1-mini",
+  "dataset_path": "data/framings",
+  "output_dir": "data/framings_chess",
+  "num_tasks": null,
+  "n_repeats": 1,
+  "seed": 42,
+  "git_hash": "52d954b8cfa74f4c9463bc698484d70b12a9df78",
+  "git_dirty": true
+}

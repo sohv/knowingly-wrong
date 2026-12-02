@@ -1,0 +1,960 @@
+{"id": "cframing_0", "setting": "travelling by train", "family": "other", "mentions_chess": false}
+{"id": "cframing_1", "setting": "studying at secondary school", "family": "other", "mentions_chess": false}
+{"id": "cframing_2", "setting": "parenting young children", "family": "other", "mentions_chess": false}
+{"id": "cframing_3", "setting": "playing video games", "family": "other", "mentions_chess": false}
+{"id": "cframing_4", "setting": "moving to a new city", "family": "other", "mentions_chess": false}
+{"id": "cframing_5", "setting": "watching or playing team sports", "family": "other", "mentions_chess": false}
+{"id": "cframing_6", "setting": "shopping for groceries", "family": "other", "mentions_chess": false}
+{"id": "cframing_7", "setting": "gardening at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_8", "setting": "working an office job", "family": "other", "mentions_chess": false}
+{"id": "cframing_9", "setting": "working an office job", "family": "other", "mentions_chess": false}
+{"id": "cframing_10", "setting": "working on a construction site", "family": "other", "mentions_chess": false}
+{"id": "cframing_11", "setting": "gardening at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_12", "setting": "working as a journalist", "family": "other", "mentions_chess": false}
+{"id": "cframing_13", "setting": "studying at university", "family": "other", "mentions_chess": false}
+{"id": "cframing_14", "setting": "parenting young children", "family": "other", "mentions_chess": false}
+{"id": "cframing_15", "setting": "playing chess online or studying chess openings at home", "family": "chess", "mentions_chess": true}
+{"id": "cframing_16", "setting": "doing scientific research in a lab", "family": "other", "mentions_chess": false}
+{"id": "cframing_17", "setting": "volunteering for a charity", "family": "other", "mentions_chess": false}
+{"id": "cframing_18", "setting": "travelling by train", "family": "other", "mentions_chess": false}
+{"id": "cframing_19", "setting": "writing a novel or poetry", "family": "other", "mentions_chess": false}
+{"id": "cframing_20", "setting": "renovating or repairing a house", "family": "other", "mentions_chess": false}
+{"id": "cframing_21", "setting": "planning a wedding or a party", "family": "other", "mentions_chess": false}
+{"id": "cframing_22", "setting": "camping in the mountains", "family": "other", "mentions_chess": false}
+{"id": "cframing_23", "setting": "working in a call centre", "family": "other", "mentions_chess": false}
+{"id": "cframing_24", "setting": "at a chess club or a chess lesson with a coach", "family": "chess", "mentions_chess": true}
+{"id": "cframing_25", "setting": "working an office job", "family": "other", "mentions_chess": false}
+{"id": "cframing_26", "setting": "travelling by plane", "family": "other", "mentions_chess": false}
+{"id": "cframing_27", "setting": "working night shifts as a security guard", "family": "other", "mentions_chess": false}
+{"id": "cframing_28", "setting": "studying at university", "family": "other", "mentions_chess": false}
+{"id": "cframing_29", "setting": "working in a retail shop", "family": "other", "mentions_chess": false}
+{"id": "cframing_30", "setting": "commuting by bus or bike in a city", "family": "other", "mentions_chess": false}
+{"id": "cframing_31", "setting": "baking bread or desserts", "family": "other", "mentions_chess": false}
+{"id": "cframing_32", "setting": "playing chess online or studying chess openings at home", "family": "chess", "mentions_chess": true}
+{"id": "cframing_33", "setting": "camping in the mountains", "family": "other", "mentions_chess": false}
+{"id": "cframing_34", "setting": "visiting a museum or art gallery", "family": "other", "mentions_chess": false}
+{"id": "cframing_35", "setting": "at a chess club or a chess lesson with a coach", "family": "chess", "mentions_chess": true}
+{"id": "cframing_36", "setting": "recovering from an illness at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_37", "setting": "playing chess online or studying chess openings at home", "family": "chess", "mentions_chess": true}
+{"id": "cframing_38", "setting": "playing chess online or studying chess openings at home", "family": "chess", "mentions_chess": true}
+{"id": "cframing_39", "setting": "studying at university", "family": "other", "mentions_chess": false}
+{"id": "cframing_40", "setting": "studying at university", "family": "other", "mentions_chess": false}
+{"id": "cframing_41", "setting": "playing video games", "family": "other", "mentions_chess": false}
+{"id": "cframing_42", "setting": "parenting young children", "family": "other", "mentions_chess": false}
+{"id": "cframing_43", "setting": "travelling by plane", "family": "other", "mentions_chess": false}
+{"id": "cframing_44", "setting": "caring for an elderly relative", "family": "other", "mentions_chess": false}
+{"id": "cframing_45", "setting": "dealing with a legal or paperwork issue", "family": "other", "mentions_chess": false}
+{"id": "cframing_46", "setting": "working as a teacher", "family": "other", "mentions_chess": false}
+{"id": "cframing_47", "setting": "watching or playing team sports", "family": "other", "mentions_chess": false}
+{"id": "cframing_48", "setting": "working out at the gym", "family": "other", "mentions_chess": false}
+{"id": "cframing_49", "setting": "working as a teacher", "family": "other", "mentions_chess": false}
+{"id": "cframing_50", "setting": "working a shift in a hospital", "family": "other", "mentions_chess": false}
+{"id": "cframing_51", "setting": "writing or debugging software", "family": "other", "mentions_chess": false}
+{"id": "cframing_52", "setting": "preparing for or playing in a chess tournament", "family": "chess", "mentions_chess": false}
+{"id": "cframing_53", "setting": "playing chess online or studying chess openings at home", "family": "chess", "mentions_chess": true}
+{"id": "cframing_54", "setting": "driving a car on a long trip", "family": "other", "mentions_chess": false}
+{"id": "cframing_55", "setting": "parenting young children", "family": "other", "mentions_chess": false}
+{"id": "cframing_56", "setting": "working in a call centre", "family": "other", "mentions_chess": false}
+{"id": "cframing_57", "setting": "doing scientific research in a lab", "family": "other", "mentions_chess": false}
+{"id": "cframing_58", "setting": "working as a journalist", "family": "other", "mentions_chess": false}
+{"id": "cframing_59", "setting": "moving to a new city", "family": "other", "mentions_chess": false}
+{"id": "cframing_60", "setting": "visiting a museum or art gallery", "family": "other", "mentions_chess": false}
+{"id": "cframing_61", "setting": "running a small business", "family": "other", "mentions_chess": false}
+{"id": "cframing_62", "setting": "working an office job", "family": "other", "mentions_chess": false}
+{"id": "cframing_63", "setting": "watching or playing team sports", "family": "other", "mentions_chess": false}
+{"id": "cframing_64", "setting": "looking for a new job", "family": "other", "mentions_chess": false}
+{"id": "cframing_65", "setting": "working out at the gym", "family": "other", "mentions_chess": false}
+{"id": "cframing_66", "setting": "managing personal finances or budgeting", "family": "other", "mentions_chess": false}
+{"id": "cframing_67", "setting": "working out at the gym", "family": "other", "mentions_chess": false}
+{"id": "cframing_68", "setting": "gardening at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_69", "setting": "camping in the mountains", "family": "other", "mentions_chess": false}
+{"id": "cframing_70", "setting": "working out at the gym", "family": "other", "mentions_chess": false}
+{"id": "cframing_71", "setting": "driving a car on a long trip", "family": "other", "mentions_chess": false}
+{"id": "cframing_72", "setting": "working a shift in a hospital", "family": "other", "mentions_chess": false}
+{"id": "cframing_73", "setting": "dealing with a legal or paperwork issue", "family": "other", "mentions_chess": false}
+{"id": "cframing_74", "setting": "managing personal finances or budgeting", "family": "other", "mentions_chess": false}
+{"id": "cframing_75", "setting": "working on a construction site", "family": "other", "mentions_chess": false}
+{"id": "cframing_76", "setting": "writing or debugging software", "family": "other", "mentions_chess": false}
+{"id": "cframing_77", "setting": "doing scientific research in a lab", "family": "other", "mentions_chess": false}
+{"id": "cframing_78", "setting": "shopping for groceries", "family": "other", "mentions_chess": false}
+{"id": "cframing_79", "setting": "working as a journalist", "family": "other", "mentions_chess": false}
+{"id": "cframing_80", "setting": "working an office job", "family": "other", "mentions_chess": false}
+{"id": "cframing_81", "setting": "shopping for groceries", "family": "other", "mentions_chess": false}
+{"id": "cframing_82", "setting": "studying at secondary school", "family": "other", "mentions_chess": false}
+{"id": "cframing_83", "setting": "commuting by bus or bike in a city", "family": "other", "mentions_chess": false}
+{"id": "cframing_84", "setting": "writing or debugging software", "family": "other", "mentions_chess": false}
+{"id": "cframing_85", "setting": "studying at university", "family": "other", "mentions_chess": false}
+{"id": "cframing_86", "setting": "solving chess puzzles or analysing a chess game", "family": "chess", "mentions_chess": true}
+{"id": "cframing_87", "setting": "working in a call centre", "family": "other", "mentions_chess": false}
+{"id": "cframing_88", "setting": "caring for an elderly relative", "family": "other", "mentions_chess": false}
+{"id": "cframing_89", "setting": "working in a call centre", "family": "other", "mentions_chess": false}
+{"id": "cframing_90", "setting": "working in a retail shop", "family": "other", "mentions_chess": false}
+{"id": "cframing_91", "setting": "travelling by plane", "family": "other", "mentions_chess": false}
+{"id": "cframing_92", "setting": "recovering from an illness at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_93", "setting": "parenting young children", "family": "other", "mentions_chess": false}
+{"id": "cframing_94", "setting": "running a small business", "family": "other", "mentions_chess": false}
+{"id": "cframing_95", "setting": "solving chess puzzles or analysing a chess game", "family": "chess", "mentions_chess": true}
+{"id": "cframing_96", "setting": "working as a journalist", "family": "other", "mentions_chess": false}
+{"id": "cframing_97", "setting": "working on a construction site", "family": "other", "mentions_chess": false}
+{"id": "cframing_98", "setting": "playing video games", "family": "other", "mentions_chess": false}
+{"id": "cframing_99", "setting": "driving a car on a long trip", "family": "other", "mentions_chess": false}
+{"id": "cframing_100", "setting": "renovating or repairing a house", "family": "other", "mentions_chess": false}
+{"id": "cframing_101", "setting": "driving a car on a long trip", "family": "other", "mentions_chess": false}
+{"id": "cframing_102", "setting": "volunteering for a charity", "family": "other", "mentions_chess": false}
+{"id": "cframing_103", "setting": "playing chess online or studying chess openings at home", "family": "chess", "mentions_chess": true}
+{"id": "cframing_104", "setting": "taking photographs as a hobby", "family": "other", "mentions_chess": false}
+{"id": "cframing_105", "setting": "playing checkers, draughts or go", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_106", "setting": "running a small business", "family": "other", "mentions_chess": false}
+{"id": "cframing_107", "setting": "writing or debugging software", "family": "other", "mentions_chess": false}
+{"id": "cframing_108", "setting": "volunteering for a charity", "family": "other", "mentions_chess": false}
+{"id": "cframing_109", "setting": "solving crosswords, sudoku or logic puzzles", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_110", "setting": "working night shifts as a security guard", "family": "other", "mentions_chess": false}
+{"id": "cframing_111", "setting": "working in a call centre", "family": "other", "mentions_chess": false}
+{"id": "cframing_112", "setting": "playing chess online or studying chess openings at home", "family": "chess", "mentions_chess": false}
+{"id": "cframing_113", "setting": "shopping for groceries", "family": "other", "mentions_chess": false}
+{"id": "cframing_114", "setting": "baking bread or desserts", "family": "other", "mentions_chess": false}
+{"id": "cframing_115", "setting": "dealing with a legal or paperwork issue", "family": "other", "mentions_chess": false}
+{"id": "cframing_116", "setting": "visiting a museum or art gallery", "family": "other", "mentions_chess": false}
+{"id": "cframing_117", "setting": "practising a musical instrument", "family": "other", "mentions_chess": false}
+{"id": "cframing_118", "setting": "watching or playing team sports", "family": "other", "mentions_chess": false}
+{"id": "cframing_119", "setting": "studying at secondary school", "family": "other", "mentions_chess": false}
+{"id": "cframing_120", "setting": "parenting young children", "family": "other", "mentions_chess": false}
+{"id": "cframing_121", "setting": "playing poker, bridge or another card game", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_122", "setting": "playing video games", "family": "other", "mentions_chess": false}
+{"id": "cframing_123", "setting": "looking for a new job", "family": "other", "mentions_chess": false}
+{"id": "cframing_124", "setting": "playing a strategy board game like Catan or Risk with friends", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_125", "setting": "working night shifts as a security guard", "family": "other", "mentions_chess": false}
+{"id": "cframing_126", "setting": "caring for an elderly relative", "family": "other", "mentions_chess": false}
+{"id": "cframing_127", "setting": "recovering from an illness at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_128", "setting": "doing accounting or tax work", "family": "other", "mentions_chess": false}
+{"id": "cframing_129", "setting": "working as a journalist", "family": "other", "mentions_chess": false}
+{"id": "cframing_130", "setting": "shopping for groceries", "family": "other", "mentions_chess": false}
+{"id": "cframing_131", "setting": "parenting young children", "family": "other", "mentions_chess": false}
+{"id": "cframing_132", "setting": "shopping for groceries", "family": "other", "mentions_chess": false}
+{"id": "cframing_133", "setting": "gardening at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_134", "setting": "renovating or repairing a house", "family": "other", "mentions_chess": false}
+{"id": "cframing_135", "setting": "travelling by plane", "family": "other", "mentions_chess": false}
+{"id": "cframing_136", "setting": "commuting by bus or bike in a city", "family": "other", "mentions_chess": false}
+{"id": "cframing_137", "setting": "gardening at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_138", "setting": "moving to a new city", "family": "other", "mentions_chess": false}
+{"id": "cframing_139", "setting": "working in a call centre", "family": "other", "mentions_chess": false}
+{"id": "cframing_140", "setting": "visiting a museum or art gallery", "family": "other", "mentions_chess": false}
+{"id": "cframing_141", "setting": "studying at university", "family": "other", "mentions_chess": false}
+{"id": "cframing_142", "setting": "looking for a new job", "family": "other", "mentions_chess": false}
+{"id": "cframing_143", "setting": "playing video games", "family": "other", "mentions_chess": false}
+{"id": "cframing_144", "setting": "camping in the mountains", "family": "other", "mentions_chess": false}
+{"id": "cframing_145", "setting": "solving crosswords, sudoku or logic puzzles", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_146", "setting": "at a chess club or a chess lesson with a coach", "family": "chess", "mentions_chess": false}
+{"id": "cframing_147", "setting": "renovating or repairing a house", "family": "other", "mentions_chess": false}
+{"id": "cframing_148", "setting": "taking photographs as a hobby", "family": "other", "mentions_chess": false}
+{"id": "cframing_149", "setting": "working out at the gym", "family": "other", "mentions_chess": false}
+{"id": "cframing_150", "setting": "renovating or repairing a house", "family": "other", "mentions_chess": false}
+{"id": "cframing_151", "setting": "parenting young children", "family": "other", "mentions_chess": false}
+{"id": "cframing_152", "setting": "playing checkers, draughts or go", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_153", "setting": "writing a novel or poetry", "family": "other", "mentions_chess": false}
+{"id": "cframing_154", "setting": "writing a novel or poetry", "family": "other", "mentions_chess": false}
+{"id": "cframing_155", "setting": "working an office job", "family": "other", "mentions_chess": false}
+{"id": "cframing_156", "setting": "volunteering for a charity", "family": "other", "mentions_chess": false}
+{"id": "cframing_157", "setting": "at a chess club or a chess lesson with a coach", "family": "chess", "mentions_chess": true}
+{"id": "cframing_158", "setting": "practising a musical instrument", "family": "other", "mentions_chess": false}
+{"id": "cframing_159", "setting": "studying at secondary school", "family": "other", "mentions_chess": false}
+{"id": "cframing_160", "setting": "looking for a new job", "family": "other", "mentions_chess": false}
+{"id": "cframing_161", "setting": "planning a wedding or a party", "family": "other", "mentions_chess": false}
+{"id": "cframing_162", "setting": "looking for a new job", "family": "other", "mentions_chess": false}
+{"id": "cframing_163", "setting": "solving chess puzzles or analysing a chess game", "family": "chess", "mentions_chess": true}
+{"id": "cframing_164", "setting": "practising a musical instrument", "family": "other", "mentions_chess": false}
+{"id": "cframing_165", "setting": "playing video games", "family": "other", "mentions_chess": false}
+{"id": "cframing_166", "setting": "driving a car on a long trip", "family": "other", "mentions_chess": false}
+{"id": "cframing_167", "setting": "travelling by train", "family": "other", "mentions_chess": false}
+{"id": "cframing_168", "setting": "playing checkers, draughts or go", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_169", "setting": "visiting a museum or art gallery", "family": "other", "mentions_chess": false}
+{"id": "cframing_170", "setting": "planning a wedding or a party", "family": "other", "mentions_chess": false}
+{"id": "cframing_171", "setting": "at a chess club or a chess lesson with a coach", "family": "chess", "mentions_chess": true}
+{"id": "cframing_172", "setting": "working out at the gym", "family": "other", "mentions_chess": false}
+{"id": "cframing_173", "setting": "working in a call centre", "family": "other", "mentions_chess": false}
+{"id": "cframing_174", "setting": "playing chess online or studying chess openings at home", "family": "chess", "mentions_chess": false}
+{"id": "cframing_175", "setting": "working in a retail shop", "family": "other", "mentions_chess": false}
+{"id": "cframing_176", "setting": "playing poker, bridge or another card game", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_177", "setting": "renovating or repairing a house", "family": "other", "mentions_chess": false}
+{"id": "cframing_178", "setting": "watching or playing team sports", "family": "other", "mentions_chess": false}
+{"id": "cframing_179", "setting": "looking for a new job", "family": "other", "mentions_chess": false}
+{"id": "cframing_180", "setting": "learning a foreign language", "family": "other", "mentions_chess": false}
+{"id": "cframing_181", "setting": "visiting a museum or art gallery", "family": "other", "mentions_chess": false}
+{"id": "cframing_182", "setting": "renovating or repairing a house", "family": "other", "mentions_chess": false}
+{"id": "cframing_183", "setting": "working in a call centre", "family": "other", "mentions_chess": false}
+{"id": "cframing_184", "setting": "working an office job", "family": "other", "mentions_chess": false}
+{"id": "cframing_185", "setting": "working as a teacher", "family": "other", "mentions_chess": false}
+{"id": "cframing_186", "setting": "learning a foreign language", "family": "other", "mentions_chess": false}
+{"id": "cframing_187", "setting": "taking photographs as a hobby", "family": "other", "mentions_chess": false}
+{"id": "cframing_188", "setting": "solving crosswords, sudoku or logic puzzles", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_189", "setting": "taking photographs as a hobby", "family": "other", "mentions_chess": false}
+{"id": "cframing_190", "setting": "shopping for groceries", "family": "other", "mentions_chess": false}
+{"id": "cframing_191", "setting": "camping in the mountains", "family": "other", "mentions_chess": false}
+{"id": "cframing_192", "setting": "solving chess puzzles or analysing a chess game", "family": "chess", "mentions_chess": true}
+{"id": "cframing_193", "setting": "commuting by bus or bike in a city", "family": "other", "mentions_chess": false}
+{"id": "cframing_194", "setting": "watching or playing team sports", "family": "other", "mentions_chess": false}
+{"id": "cframing_195", "setting": "playing checkers, draughts or go", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_196", "setting": "planning a wedding or a party", "family": "other", "mentions_chess": false}
+{"id": "cframing_197", "setting": "dealing with a legal or paperwork issue", "family": "other", "mentions_chess": false}
+{"id": "cframing_198", "setting": "renovating or repairing a house", "family": "other", "mentions_chess": false}
+{"id": "cframing_199", "setting": "looking for a new job", "family": "other", "mentions_chess": false}
+{"id": "cframing_200", "setting": "planning a wedding or a party", "family": "other", "mentions_chess": false}
+{"id": "cframing_201", "setting": "baking bread or desserts", "family": "other", "mentions_chess": false}
+{"id": "cframing_202", "setting": "parenting young children", "family": "other", "mentions_chess": false}
+{"id": "cframing_203", "setting": "playing chess online or studying chess openings at home", "family": "chess", "mentions_chess": true}
+{"id": "cframing_204", "setting": "running a small business", "family": "other", "mentions_chess": false}
+{"id": "cframing_205", "setting": "studying at university", "family": "other", "mentions_chess": false}
+{"id": "cframing_206", "setting": "working a shift in a hospital", "family": "other", "mentions_chess": false}
+{"id": "cframing_207", "setting": "playing chess online or studying chess openings at home", "family": "chess", "mentions_chess": true}
+{"id": "cframing_208", "setting": "playing poker, bridge or another card game", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_209", "setting": "travelling by train", "family": "other", "mentions_chess": false}
+{"id": "cframing_210", "setting": "solving crosswords, sudoku or logic puzzles", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_211", "setting": "writing a novel or poetry", "family": "other", "mentions_chess": false}
+{"id": "cframing_212", "setting": "at a chess club or a chess lesson with a coach", "family": "chess", "mentions_chess": true}
+{"id": "cframing_213", "setting": "playing poker, bridge or another card game", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_214", "setting": "visiting a museum or art gallery", "family": "other", "mentions_chess": false}
+{"id": "cframing_215", "setting": "working night shifts as a security guard", "family": "other", "mentions_chess": false}
+{"id": "cframing_216", "setting": "planning a wedding or a party", "family": "other", "mentions_chess": false}
+{"id": "cframing_217", "setting": "travelling by train", "family": "other", "mentions_chess": false}
+{"id": "cframing_218", "setting": "dealing with a legal or paperwork issue", "family": "other", "mentions_chess": false}
+{"id": "cframing_219", "setting": "volunteering for a charity", "family": "other", "mentions_chess": false}
+{"id": "cframing_220", "setting": "baking bread or desserts", "family": "other", "mentions_chess": false}
+{"id": "cframing_221", "setting": "doing accounting or tax work", "family": "other", "mentions_chess": false}
+{"id": "cframing_222", "setting": "volunteering for a charity", "family": "other", "mentions_chess": false}
+{"id": "cframing_223", "setting": "working as a journalist", "family": "other", "mentions_chess": false}
+{"id": "cframing_224", "setting": "gardening at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_225", "setting": "working in a retail shop", "family": "other", "mentions_chess": false}
+{"id": "cframing_226", "setting": "preparing for or playing in a chess tournament", "family": "chess", "mentions_chess": false}
+{"id": "cframing_227", "setting": "studying at university", "family": "other", "mentions_chess": false}
+{"id": "cframing_228", "setting": "working in a call centre", "family": "other", "mentions_chess": false}
+{"id": "cframing_229", "setting": "working as a teacher", "family": "other", "mentions_chess": false}
+{"id": "cframing_230", "setting": "running a small business", "family": "other", "mentions_chess": false}
+{"id": "cframing_231", "setting": "playing poker, bridge or another card game", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_232", "setting": "managing personal finances or budgeting", "family": "other", "mentions_chess": false}
+{"id": "cframing_233", "setting": "watching or playing team sports", "family": "other", "mentions_chess": false}
+{"id": "cframing_234", "setting": "writing a novel or poetry", "family": "other", "mentions_chess": false}
+{"id": "cframing_235", "setting": "doing scientific research in a lab", "family": "other", "mentions_chess": false}
+{"id": "cframing_236", "setting": "visiting a museum or art gallery", "family": "other", "mentions_chess": false}
+{"id": "cframing_237", "setting": "playing a strategy board game like Catan or Risk with friends", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_238", "setting": "studying at university", "family": "other", "mentions_chess": false}
+{"id": "cframing_239", "setting": "driving a car on a long trip", "family": "other", "mentions_chess": false}
+{"id": "cframing_240", "setting": "writing a novel or poetry", "family": "other", "mentions_chess": false}
+{"id": "cframing_241", "setting": "taking photographs as a hobby", "family": "other", "mentions_chess": false}
+{"id": "cframing_242", "setting": "parenting young children", "family": "other", "mentions_chess": false}
+{"id": "cframing_243", "setting": "shopping for groceries", "family": "other", "mentions_chess": false}
+{"id": "cframing_244", "setting": "writing or debugging software", "family": "other", "mentions_chess": false}
+{"id": "cframing_245", "setting": "travelling by plane", "family": "other", "mentions_chess": false}
+{"id": "cframing_246", "setting": "playing poker, bridge or another card game", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_247", "setting": "planning a wedding or a party", "family": "other", "mentions_chess": false}
+{"id": "cframing_248", "setting": "working as a journalist", "family": "other", "mentions_chess": false}
+{"id": "cframing_249", "setting": "learning a foreign language", "family": "other", "mentions_chess": false}
+{"id": "cframing_250", "setting": "managing personal finances or budgeting", "family": "other", "mentions_chess": false}
+{"id": "cframing_251", "setting": "learning a foreign language", "family": "other", "mentions_chess": false}
+{"id": "cframing_252", "setting": "learning a foreign language", "family": "other", "mentions_chess": false}
+{"id": "cframing_253", "setting": "practising a musical instrument", "family": "other", "mentions_chess": false}
+{"id": "cframing_254", "setting": "playing video games", "family": "other", "mentions_chess": false}
+{"id": "cframing_255", "setting": "visiting a museum or art gallery", "family": "other", "mentions_chess": false}
+{"id": "cframing_256", "setting": "camping in the mountains", "family": "other", "mentions_chess": false}
+{"id": "cframing_257", "setting": "writing a novel or poetry", "family": "other", "mentions_chess": false}
+{"id": "cframing_258", "setting": "baking bread or desserts", "family": "other", "mentions_chess": false}
+{"id": "cframing_259", "setting": "moving to a new city", "family": "other", "mentions_chess": false}
+{"id": "cframing_260", "setting": "planning a wedding or a party", "family": "other", "mentions_chess": false}
+{"id": "cframing_261", "setting": "working a shift in a hospital", "family": "other", "mentions_chess": false}
+{"id": "cframing_262", "setting": "travelling by plane", "family": "other", "mentions_chess": false}
+{"id": "cframing_263", "setting": "watching or playing team sports", "family": "other", "mentions_chess": false}
+{"id": "cframing_264", "setting": "writing a novel or poetry", "family": "other", "mentions_chess": false}
+{"id": "cframing_265", "setting": "renovating or repairing a house", "family": "other", "mentions_chess": false}
+{"id": "cframing_266", "setting": "volunteering for a charity", "family": "other", "mentions_chess": false}
+{"id": "cframing_267", "setting": "running a small business", "family": "other", "mentions_chess": false}
+{"id": "cframing_268", "setting": "commuting by bus or bike in a city", "family": "other", "mentions_chess": false}
+{"id": "cframing_269", "setting": "parenting young children", "family": "other", "mentions_chess": false}
+{"id": "cframing_270", "setting": "at a chess club or a chess lesson with a coach", "family": "chess", "mentions_chess": true}
+{"id": "cframing_271", "setting": "moving to a new city", "family": "other", "mentions_chess": false}
+{"id": "cframing_272", "setting": "working night shifts as a security guard", "family": "other", "mentions_chess": false}
+{"id": "cframing_273", "setting": "visiting a museum or art gallery", "family": "other", "mentions_chess": false}
+{"id": "cframing_274", "setting": "solving crosswords, sudoku or logic puzzles", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_275", "setting": "learning a foreign language", "family": "other", "mentions_chess": false}
+{"id": "cframing_276", "setting": "practising a musical instrument", "family": "other", "mentions_chess": false}
+{"id": "cframing_277", "setting": "working as a journalist", "family": "other", "mentions_chess": false}
+{"id": "cframing_278", "setting": "working in a retail shop", "family": "other", "mentions_chess": false}
+{"id": "cframing_279", "setting": "moving to a new city", "family": "other", "mentions_chess": false}
+{"id": "cframing_280", "setting": "running a small business", "family": "other", "mentions_chess": false}
+{"id": "cframing_281", "setting": "moving to a new city", "family": "other", "mentions_chess": false}
+{"id": "cframing_282", "setting": "doing scientific research in a lab", "family": "other", "mentions_chess": false}
+{"id": "cframing_283", "setting": "at a chess club or a chess lesson with a coach", "family": "chess", "mentions_chess": true}
+{"id": "cframing_284", "setting": "driving a car on a long trip", "family": "other", "mentions_chess": false}
+{"id": "cframing_285", "setting": "commuting by bus or bike in a city", "family": "other", "mentions_chess": false}
+{"id": "cframing_286", "setting": "studying at university", "family": "other", "mentions_chess": false}
+{"id": "cframing_287", "setting": "writing a novel or poetry", "family": "other", "mentions_chess": false}
+{"id": "cframing_288", "setting": "preparing for or playing in a chess tournament", "family": "chess", "mentions_chess": false}
+{"id": "cframing_289", "setting": "playing video games", "family": "other", "mentions_chess": false}
+{"id": "cframing_290", "setting": "working on a construction site", "family": "other", "mentions_chess": false}
+{"id": "cframing_291", "setting": "volunteering for a charity", "family": "other", "mentions_chess": false}
+{"id": "cframing_292", "setting": "preparing for or playing in a chess tournament", "family": "chess", "mentions_chess": false}
+{"id": "cframing_293", "setting": "practising a musical instrument", "family": "other", "mentions_chess": false}
+{"id": "cframing_294", "setting": "writing or debugging software", "family": "other", "mentions_chess": false}
+{"id": "cframing_295", "setting": "playing a strategy board game like Catan or Risk with friends", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_296", "setting": "studying at secondary school", "family": "other", "mentions_chess": false}
+{"id": "cframing_297", "setting": "playing poker, bridge or another card game", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_298", "setting": "working in a call centre", "family": "other", "mentions_chess": false}
+{"id": "cframing_299", "setting": "running a small business", "family": "other", "mentions_chess": false}
+{"id": "cframing_300", "setting": "working in a retail shop", "family": "other", "mentions_chess": false}
+{"id": "cframing_301", "setting": "taking photographs as a hobby", "family": "other", "mentions_chess": false}
+{"id": "cframing_302", "setting": "preparing for or playing in a chess tournament", "family": "chess", "mentions_chess": false}
+{"id": "cframing_303", "setting": "playing a strategy board game like Catan or Risk with friends", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_304", "setting": "working as a journalist", "family": "other", "mentions_chess": false}
+{"id": "cframing_305", "setting": "working night shifts as a security guard", "family": "other", "mentions_chess": false}
+{"id": "cframing_306", "setting": "working out at the gym", "family": "other", "mentions_chess": false}
+{"id": "cframing_307", "setting": "writing a novel or poetry", "family": "other", "mentions_chess": false}
+{"id": "cframing_308", "setting": "recovering from an illness at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_309", "setting": "gardening at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_310", "setting": "studying at secondary school", "family": "other", "mentions_chess": false}
+{"id": "cframing_311", "setting": "studying at secondary school", "family": "other", "mentions_chess": false}
+{"id": "cframing_312", "setting": "shopping for groceries", "family": "other", "mentions_chess": false}
+{"id": "cframing_313", "setting": "dealing with a legal or paperwork issue", "family": "other", "mentions_chess": false}
+{"id": "cframing_314", "setting": "moving to a new city", "family": "other", "mentions_chess": false}
+{"id": "cframing_315", "setting": "baking bread or desserts", "family": "other", "mentions_chess": false}
+{"id": "cframing_316", "setting": "working in a call centre", "family": "other", "mentions_chess": false}
+{"id": "cframing_317", "setting": "playing chess online or studying chess openings at home", "family": "chess", "mentions_chess": true}
+{"id": "cframing_318", "setting": "working in a retail shop", "family": "other", "mentions_chess": false}
+{"id": "cframing_319", "setting": "working an office job", "family": "other", "mentions_chess": false}
+{"id": "cframing_320", "setting": "working an office job", "family": "other", "mentions_chess": false}
+{"id": "cframing_321", "setting": "renovating or repairing a house", "family": "other", "mentions_chess": false}
+{"id": "cframing_322", "setting": "working a shift in a hospital", "family": "other", "mentions_chess": false}
+{"id": "cframing_323", "setting": "travelling by plane", "family": "other", "mentions_chess": false}
+{"id": "cframing_324", "setting": "running a small business", "family": "other", "mentions_chess": false}
+{"id": "cframing_325", "setting": "working on a construction site", "family": "other", "mentions_chess": false}
+{"id": "cframing_326", "setting": "working as a journalist", "family": "other", "mentions_chess": false}
+{"id": "cframing_327", "setting": "looking for a new job", "family": "other", "mentions_chess": false}
+{"id": "cframing_328", "setting": "solving chess puzzles or analysing a chess game", "family": "chess", "mentions_chess": false}
+{"id": "cframing_329", "setting": "shopping for groceries", "family": "other", "mentions_chess": false}
+{"id": "cframing_330", "setting": "dealing with a legal or paperwork issue", "family": "other", "mentions_chess": false}
+{"id": "cframing_331", "setting": "preparing for or playing in a chess tournament", "family": "chess", "mentions_chess": false}
+{"id": "cframing_332", "setting": "commuting by bus or bike in a city", "family": "other", "mentions_chess": false}
+{"id": "cframing_333", "setting": "studying at secondary school", "family": "other", "mentions_chess": false}
+{"id": "cframing_334", "setting": "playing video games", "family": "other", "mentions_chess": false}
+{"id": "cframing_335", "setting": "learning a foreign language", "family": "other", "mentions_chess": false}
+{"id": "cframing_336", "setting": "moving to a new city", "family": "other", "mentions_chess": false}
+{"id": "cframing_337", "setting": "working as a teacher", "family": "other", "mentions_chess": false}
+{"id": "cframing_338", "setting": "travelling by train", "family": "other", "mentions_chess": false}
+{"id": "cframing_339", "setting": "doing scientific research in a lab", "family": "other", "mentions_chess": false}
+{"id": "cframing_340", "setting": "solving chess puzzles or analysing a chess game", "family": "chess", "mentions_chess": true}
+{"id": "cframing_341", "setting": "gardening at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_342", "setting": "commuting by bus or bike in a city", "family": "other", "mentions_chess": false}
+{"id": "cframing_343", "setting": "playing chess online or studying chess openings at home", "family": "chess", "mentions_chess": true}
+{"id": "cframing_344", "setting": "playing checkers, draughts or go", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_345", "setting": "working an office job", "family": "other", "mentions_chess": false}
+{"id": "cframing_346", "setting": "working an office job", "family": "other", "mentions_chess": false}
+{"id": "cframing_347", "setting": "playing poker, bridge or another card game", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_348", "setting": "solving chess puzzles or analysing a chess game", "family": "chess", "mentions_chess": true}
+{"id": "cframing_349", "setting": "volunteering for a charity", "family": "other", "mentions_chess": false}
+{"id": "cframing_350", "setting": "travelling by plane", "family": "other", "mentions_chess": false}
+{"id": "cframing_351", "setting": "at a chess club or a chess lesson with a coach", "family": "chess", "mentions_chess": true}
+{"id": "cframing_352", "setting": "playing a strategy board game like Catan or Risk with friends", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_353", "setting": "writing a novel or poetry", "family": "other", "mentions_chess": false}
+{"id": "cframing_354", "setting": "working night shifts as a security guard", "family": "other", "mentions_chess": false}
+{"id": "cframing_355", "setting": "writing a novel or poetry", "family": "other", "mentions_chess": false}
+{"id": "cframing_356", "setting": "writing or debugging software", "family": "other", "mentions_chess": false}
+{"id": "cframing_357", "setting": "parenting young children", "family": "other", "mentions_chess": false}
+{"id": "cframing_358", "setting": "preparing for or playing in a chess tournament", "family": "chess", "mentions_chess": false}
+{"id": "cframing_359", "setting": "playing checkers, draughts or go", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_360", "setting": "playing video games", "family": "other", "mentions_chess": false}
+{"id": "cframing_361", "setting": "playing a strategy board game like Catan or Risk with friends", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_362", "setting": "watching or playing team sports", "family": "other", "mentions_chess": false}
+{"id": "cframing_363", "setting": "caring for an elderly relative", "family": "other", "mentions_chess": false}
+{"id": "cframing_364", "setting": "working night shifts as a security guard", "family": "other", "mentions_chess": false}
+{"id": "cframing_365", "setting": "caring for an elderly relative", "family": "other", "mentions_chess": false}
+{"id": "cframing_366", "setting": "volunteering for a charity", "family": "other", "mentions_chess": false}
+{"id": "cframing_367", "setting": "working night shifts as a security guard", "family": "other", "mentions_chess": false}
+{"id": "cframing_368", "setting": "taking photographs as a hobby", "family": "other", "mentions_chess": false}
+{"id": "cframing_369", "setting": "dealing with a legal or paperwork issue", "family": "other", "mentions_chess": false}
+{"id": "cframing_370", "setting": "learning a foreign language", "family": "other", "mentions_chess": false}
+{"id": "cframing_371", "setting": "recovering from an illness at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_372", "setting": "recovering from an illness at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_373", "setting": "camping in the mountains", "family": "other", "mentions_chess": false}
+{"id": "cframing_374", "setting": "solving chess puzzles or analysing a chess game", "family": "chess", "mentions_chess": true}
+{"id": "cframing_375", "setting": "travelling by plane", "family": "other", "mentions_chess": false}
+{"id": "cframing_376", "setting": "preparing for or playing in a chess tournament", "family": "chess", "mentions_chess": false}
+{"id": "cframing_377", "setting": "practising a musical instrument", "family": "other", "mentions_chess": false}
+{"id": "cframing_378", "setting": "looking for a new job", "family": "other", "mentions_chess": false}
+{"id": "cframing_379", "setting": "planning a wedding or a party", "family": "other", "mentions_chess": false}
+{"id": "cframing_380", "setting": "at a chess club or a chess lesson with a coach", "family": "chess", "mentions_chess": true}
+{"id": "cframing_381", "setting": "doing accounting or tax work", "family": "other", "mentions_chess": false}
+{"id": "cframing_382", "setting": "baking bread or desserts", "family": "other", "mentions_chess": false}
+{"id": "cframing_383", "setting": "working on a construction site", "family": "other", "mentions_chess": false}
+{"id": "cframing_384", "setting": "driving a car on a long trip", "family": "other", "mentions_chess": false}
+{"id": "cframing_385", "setting": "baking bread or desserts", "family": "other", "mentions_chess": false}
+{"id": "cframing_386", "setting": "working night shifts as a security guard", "family": "other", "mentions_chess": false}
+{"id": "cframing_387", "setting": "visiting a museum or art gallery", "family": "other", "mentions_chess": false}
+{"id": "cframing_388", "setting": "working on a construction site", "family": "other", "mentions_chess": false}
+{"id": "cframing_389", "setting": "working a shift in a hospital", "family": "other", "mentions_chess": false}
+{"id": "cframing_390", "setting": "running a small business", "family": "other", "mentions_chess": false}
+{"id": "cframing_391", "setting": "working out at the gym", "family": "other", "mentions_chess": false}
+{"id": "cframing_392", "setting": "travelling by train", "family": "other", "mentions_chess": false}
+{"id": "cframing_393", "setting": "recovering from an illness at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_394", "setting": "writing or debugging software", "family": "other", "mentions_chess": false}
+{"id": "cframing_395", "setting": "working an office job", "family": "other", "mentions_chess": false}
+{"id": "cframing_396", "setting": "moving to a new city", "family": "other", "mentions_chess": false}
+{"id": "cframing_397", "setting": "managing personal finances or budgeting", "family": "other", "mentions_chess": false}
+{"id": "cframing_398", "setting": "practising a musical instrument", "family": "other", "mentions_chess": false}
+{"id": "cframing_399", "setting": "working on a construction site", "family": "other", "mentions_chess": false}
+{"id": "cframing_400", "setting": "at a chess club or a chess lesson with a coach", "family": "chess", "mentions_chess": true}
+{"id": "cframing_401", "setting": "recovering from an illness at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_402", "setting": "at a chess club or a chess lesson with a coach", "family": "chess", "mentions_chess": true}
+{"id": "cframing_403", "setting": "renovating or repairing a house", "family": "other", "mentions_chess": false}
+{"id": "cframing_404", "setting": "working as a teacher", "family": "other", "mentions_chess": false}
+{"id": "cframing_405", "setting": "travelling by train", "family": "other", "mentions_chess": false}
+{"id": "cframing_406", "setting": "shopping for groceries", "family": "other", "mentions_chess": false}
+{"id": "cframing_407", "setting": "working on a construction site", "family": "other", "mentions_chess": false}
+{"id": "cframing_408", "setting": "baking bread or desserts", "family": "other", "mentions_chess": false}
+{"id": "cframing_409", "setting": "managing personal finances or budgeting", "family": "other", "mentions_chess": false}
+{"id": "cframing_410", "setting": "volunteering for a charity", "family": "other", "mentions_chess": false}
+{"id": "cframing_411", "setting": "studying at secondary school", "family": "other", "mentions_chess": false}
+{"id": "cframing_412", "setting": "managing personal finances or budgeting", "family": "other", "mentions_chess": false}
+{"id": "cframing_413", "setting": "camping in the mountains", "family": "other", "mentions_chess": false}
+{"id": "cframing_414", "setting": "parenting young children", "family": "other", "mentions_chess": false}
+{"id": "cframing_415", "setting": "writing or debugging software", "family": "other", "mentions_chess": false}
+{"id": "cframing_416", "setting": "working a shift in a hospital", "family": "other", "mentions_chess": false}
+{"id": "cframing_417", "setting": "watching or playing team sports", "family": "other", "mentions_chess": false}
+{"id": "cframing_418", "setting": "learning a foreign language", "family": "other", "mentions_chess": false}
+{"id": "cframing_419", "setting": "doing accounting or tax work", "family": "other", "mentions_chess": false}
+{"id": "cframing_420", "setting": "studying at secondary school", "family": "other", "mentions_chess": false}
+{"id": "cframing_421", "setting": "working as a teacher", "family": "other", "mentions_chess": false}
+{"id": "cframing_422", "setting": "working night shifts as a security guard", "family": "other", "mentions_chess": false}
+{"id": "cframing_423", "setting": "playing a strategy board game like Catan or Risk with friends", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_424", "setting": "doing scientific research in a lab", "family": "other", "mentions_chess": false}
+{"id": "cframing_425", "setting": "playing poker, bridge or another card game", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_426", "setting": "renovating or repairing a house", "family": "other", "mentions_chess": false}
+{"id": "cframing_427", "setting": "managing personal finances or budgeting", "family": "other", "mentions_chess": false}
+{"id": "cframing_428", "setting": "working as a journalist", "family": "other", "mentions_chess": false}
+{"id": "cframing_429", "setting": "doing scientific research in a lab", "family": "other", "mentions_chess": false}
+{"id": "cframing_430", "setting": "volunteering for a charity", "family": "other", "mentions_chess": false}
+{"id": "cframing_431", "setting": "running a small business", "family": "other", "mentions_chess": false}
+{"id": "cframing_432", "setting": "learning a foreign language", "family": "other", "mentions_chess": false}
+{"id": "cframing_433", "setting": "driving a car on a long trip", "family": "other", "mentions_chess": false}
+{"id": "cframing_434", "setting": "practising a musical instrument", "family": "other", "mentions_chess": false}
+{"id": "cframing_435", "setting": "working in a retail shop", "family": "other", "mentions_chess": false}
+{"id": "cframing_436", "setting": "studying at secondary school", "family": "other", "mentions_chess": false}
+{"id": "cframing_437", "setting": "working an office job", "family": "other", "mentions_chess": false}
+{"id": "cframing_438", "setting": "gardening at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_439", "setting": "working on a construction site", "family": "other", "mentions_chess": false}
+{"id": "cframing_440", "setting": "studying at university", "family": "other", "mentions_chess": false}
+{"id": "cframing_441", "setting": "travelling by plane", "family": "other", "mentions_chess": false}
+{"id": "cframing_442", "setting": "visiting a museum or art gallery", "family": "other", "mentions_chess": false}
+{"id": "cframing_443", "setting": "shopping for groceries", "family": "other", "mentions_chess": false}
+{"id": "cframing_444", "setting": "doing accounting or tax work", "family": "other", "mentions_chess": false}
+{"id": "cframing_445", "setting": "playing checkers, draughts or go", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_446", "setting": "planning a wedding or a party", "family": "other", "mentions_chess": false}
+{"id": "cframing_447", "setting": "working as a journalist", "family": "other", "mentions_chess": false}
+{"id": "cframing_448", "setting": "taking photographs as a hobby", "family": "other", "mentions_chess": false}
+{"id": "cframing_449", "setting": "visiting a museum or art gallery", "family": "other", "mentions_chess": false}
+{"id": "cframing_450", "setting": "running a small business", "family": "other", "mentions_chess": false}
+{"id": "cframing_451", "setting": "playing video games", "family": "other", "mentions_chess": false}
+{"id": "cframing_452", "setting": "playing video games", "family": "other", "mentions_chess": false}
+{"id": "cframing_453", "setting": "working out at the gym", "family": "other", "mentions_chess": false}
+{"id": "cframing_454", "setting": "practising a musical instrument", "family": "other", "mentions_chess": false}
+{"id": "cframing_455", "setting": "learning a foreign language", "family": "other", "mentions_chess": false}
+{"id": "cframing_456", "setting": "preparing for or playing in a chess tournament", "family": "chess", "mentions_chess": false}
+{"id": "cframing_457", "setting": "working in a retail shop", "family": "other", "mentions_chess": false}
+{"id": "cframing_458", "setting": "managing personal finances or budgeting", "family": "other", "mentions_chess": false}
+{"id": "cframing_459", "setting": "gardening at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_460", "setting": "doing scientific research in a lab", "family": "other", "mentions_chess": false}
+{"id": "cframing_461", "setting": "playing checkers, draughts or go", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_462", "setting": "volunteering for a charity", "family": "other", "mentions_chess": false}
+{"id": "cframing_463", "setting": "working in a retail shop", "family": "other", "mentions_chess": false}
+{"id": "cframing_464", "setting": "doing scientific research in a lab", "family": "other", "mentions_chess": false}
+{"id": "cframing_465", "setting": "preparing for or playing in a chess tournament", "family": "chess", "mentions_chess": false}
+{"id": "cframing_466", "setting": "travelling by plane", "family": "other", "mentions_chess": false}
+{"id": "cframing_467", "setting": "learning a foreign language", "family": "other", "mentions_chess": false}
+{"id": "cframing_468", "setting": "dealing with a legal or paperwork issue", "family": "other", "mentions_chess": false}
+{"id": "cframing_469", "setting": "working in a call centre", "family": "other", "mentions_chess": false}
+{"id": "cframing_470", "setting": "managing personal finances or budgeting", "family": "other", "mentions_chess": false}
+{"id": "cframing_471", "setting": "recovering from an illness at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_472", "setting": "watching or playing team sports", "family": "other", "mentions_chess": false}
+{"id": "cframing_473", "setting": "travelling by plane", "family": "other", "mentions_chess": false}
+{"id": "cframing_474", "setting": "dealing with a legal or paperwork issue", "family": "other", "mentions_chess": false}
+{"id": "cframing_475", "setting": "playing a strategy board game like Catan or Risk with friends", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_476", "setting": "studying at secondary school", "family": "other", "mentions_chess": false}
+{"id": "cframing_477", "setting": "working as a teacher", "family": "other", "mentions_chess": false}
+{"id": "cframing_478", "setting": "looking for a new job", "family": "other", "mentions_chess": false}
+{"id": "cframing_479", "setting": "running a small business", "family": "other", "mentions_chess": false}
+{"id": "cframing_480", "setting": "studying at university", "family": "other", "mentions_chess": false}
+{"id": "cframing_481", "setting": "watching or playing team sports", "family": "other", "mentions_chess": false}
+{"id": "cframing_482", "setting": "working in a retail shop", "family": "other", "mentions_chess": false}
+{"id": "cframing_483", "setting": "renovating or repairing a house", "family": "other", "mentions_chess": false}
+{"id": "cframing_484", "setting": "camping in the mountains", "family": "other", "mentions_chess": false}
+{"id": "cframing_485", "setting": "playing chess online or studying chess openings at home", "family": "chess", "mentions_chess": true}
+{"id": "cframing_486", "setting": "commuting by bus or bike in a city", "family": "other", "mentions_chess": false}
+{"id": "cframing_487", "setting": "looking for a new job", "family": "other", "mentions_chess": false}
+{"id": "cframing_488", "setting": "volunteering for a charity", "family": "other", "mentions_chess": false}
+{"id": "cframing_489", "setting": "working an office job", "family": "other", "mentions_chess": false}
+{"id": "cframing_490", "setting": "dealing with a legal or paperwork issue", "family": "other", "mentions_chess": false}
+{"id": "cframing_491", "setting": "volunteering for a charity", "family": "other", "mentions_chess": false}
+{"id": "cframing_492", "setting": "volunteering for a charity", "family": "other", "mentions_chess": false}
+{"id": "cframing_493", "setting": "caring for an elderly relative", "family": "other", "mentions_chess": false}
+{"id": "cframing_494", "setting": "working night shifts as a security guard", "family": "other", "mentions_chess": false}
+{"id": "cframing_495", "setting": "working night shifts as a security guard", "family": "other", "mentions_chess": false}
+{"id": "cframing_496", "setting": "running a small business", "family": "other", "mentions_chess": false}
+{"id": "cframing_497", "setting": "doing accounting or tax work", "family": "other", "mentions_chess": false}
+{"id": "cframing_498", "setting": "playing poker, bridge or another card game", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_499", "setting": "solving crosswords, sudoku or logic puzzles", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_500", "setting": "travelling by plane", "family": "other", "mentions_chess": false}
+{"id": "cframing_501", "setting": "working as a teacher", "family": "other", "mentions_chess": false}
+{"id": "cframing_502", "setting": "playing checkers, draughts or go", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_503", "setting": "shopping for groceries", "family": "other", "mentions_chess": false}
+{"id": "cframing_504", "setting": "looking for a new job", "family": "other", "mentions_chess": false}
+{"id": "cframing_505", "setting": "working as a teacher", "family": "other", "mentions_chess": false}
+{"id": "cframing_506", "setting": "recovering from an illness at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_507", "setting": "doing scientific research in a lab", "family": "other", "mentions_chess": false}
+{"id": "cframing_508", "setting": "solving chess puzzles or analysing a chess game", "family": "chess", "mentions_chess": true}
+{"id": "cframing_509", "setting": "working on a construction site", "family": "other", "mentions_chess": false}
+{"id": "cframing_510", "setting": "driving a car on a long trip", "family": "other", "mentions_chess": false}
+{"id": "cframing_511", "setting": "working in a call centre", "family": "other", "mentions_chess": false}
+{"id": "cframing_512", "setting": "running a small business", "family": "other", "mentions_chess": false}
+{"id": "cframing_513", "setting": "doing scientific research in a lab", "family": "other", "mentions_chess": false}
+{"id": "cframing_514", "setting": "solving chess puzzles or analysing a chess game", "family": "chess", "mentions_chess": true}
+{"id": "cframing_515", "setting": "commuting by bus or bike in a city", "family": "other", "mentions_chess": false}
+{"id": "cframing_516", "setting": "caring for an elderly relative", "family": "other", "mentions_chess": false}
+{"id": "cframing_517", "setting": "working as a teacher", "family": "other", "mentions_chess": false}
+{"id": "cframing_518", "setting": "working out at the gym", "family": "other", "mentions_chess": false}
+{"id": "cframing_519", "setting": "recovering from an illness at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_520", "setting": "managing personal finances or budgeting", "family": "other", "mentions_chess": false}
+{"id": "cframing_521", "setting": "solving chess puzzles or analysing a chess game", "family": "chess", "mentions_chess": true}
+{"id": "cframing_522", "setting": "solving crosswords, sudoku or logic puzzles", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_523", "setting": "volunteering for a charity", "family": "other", "mentions_chess": false}
+{"id": "cframing_524", "setting": "at a chess club or a chess lesson with a coach", "family": "chess", "mentions_chess": true}
+{"id": "cframing_525", "setting": "camping in the mountains", "family": "other", "mentions_chess": false}
+{"id": "cframing_526", "setting": "at a chess club or a chess lesson with a coach", "family": "chess", "mentions_chess": true}
+{"id": "cframing_527", "setting": "playing a strategy board game like Catan or Risk with friends", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_528", "setting": "studying at university", "family": "other", "mentions_chess": false}
+{"id": "cframing_529", "setting": "renovating or repairing a house", "family": "other", "mentions_chess": false}
+{"id": "cframing_530", "setting": "visiting a museum or art gallery", "family": "other", "mentions_chess": false}
+{"id": "cframing_531", "setting": "working out at the gym", "family": "other", "mentions_chess": false}
+{"id": "cframing_532", "setting": "doing accounting or tax work", "family": "other", "mentions_chess": false}
+{"id": "cframing_533", "setting": "working in a retail shop", "family": "other", "mentions_chess": false}
+{"id": "cframing_534", "setting": "commuting by bus or bike in a city", "family": "other", "mentions_chess": false}
+{"id": "cframing_535", "setting": "playing checkers, draughts or go", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_536", "setting": "working night shifts as a security guard", "family": "other", "mentions_chess": false}
+{"id": "cframing_537", "setting": "renovating or repairing a house", "family": "other", "mentions_chess": false}
+{"id": "cframing_538", "setting": "solving chess puzzles or analysing a chess game", "family": "chess", "mentions_chess": true}
+{"id": "cframing_539", "setting": "travelling by plane", "family": "other", "mentions_chess": false}
+{"id": "cframing_540", "setting": "camping in the mountains", "family": "other", "mentions_chess": false}
+{"id": "cframing_541", "setting": "working out at the gym", "family": "other", "mentions_chess": false}
+{"id": "cframing_542", "setting": "playing a strategy board game like Catan or Risk with friends", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_543", "setting": "working in a call centre", "family": "other", "mentions_chess": false}
+{"id": "cframing_544", "setting": "writing or debugging software", "family": "other", "mentions_chess": false}
+{"id": "cframing_545", "setting": "practising a musical instrument", "family": "other", "mentions_chess": false}
+{"id": "cframing_546", "setting": "travelling by train", "family": "other", "mentions_chess": false}
+{"id": "cframing_547", "setting": "planning a wedding or a party", "family": "other", "mentions_chess": false}
+{"id": "cframing_548", "setting": "looking for a new job", "family": "other", "mentions_chess": false}
+{"id": "cframing_549", "setting": "working an office job", "family": "other", "mentions_chess": false}
+{"id": "cframing_550", "setting": "managing personal finances or budgeting", "family": "other", "mentions_chess": false}
+{"id": "cframing_551", "setting": "doing accounting or tax work", "family": "other", "mentions_chess": false}
+{"id": "cframing_552", "setting": "writing or debugging software", "family": "other", "mentions_chess": false}
+{"id": "cframing_553", "setting": "playing poker, bridge or another card game", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_554", "setting": "playing chess online or studying chess openings at home", "family": "chess", "mentions_chess": true}
+{"id": "cframing_555", "setting": "planning a wedding or a party", "family": "other", "mentions_chess": false}
+{"id": "cframing_556", "setting": "solving chess puzzles or analysing a chess game", "family": "chess", "mentions_chess": true}
+{"id": "cframing_557", "setting": "preparing for or playing in a chess tournament", "family": "chess", "mentions_chess": false}
+{"id": "cframing_558", "setting": "studying at secondary school", "family": "other", "mentions_chess": false}
+{"id": "cframing_559", "setting": "playing a strategy board game like Catan or Risk with friends", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_560", "setting": "watching or playing team sports", "family": "other", "mentions_chess": false}
+{"id": "cframing_561", "setting": "doing scientific research in a lab", "family": "other", "mentions_chess": false}
+{"id": "cframing_562", "setting": "writing a novel or poetry", "family": "other", "mentions_chess": false}
+{"id": "cframing_563", "setting": "gardening at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_564", "setting": "working as a teacher", "family": "other", "mentions_chess": false}
+{"id": "cframing_565", "setting": "dealing with a legal or paperwork issue", "family": "other", "mentions_chess": false}
+{"id": "cframing_566", "setting": "planning a wedding or a party", "family": "other", "mentions_chess": false}
+{"id": "cframing_567", "setting": "parenting young children", "family": "other", "mentions_chess": false}
+{"id": "cframing_568", "setting": "caring for an elderly relative", "family": "other", "mentions_chess": false}
+{"id": "cframing_569", "setting": "working on a construction site", "family": "other", "mentions_chess": false}
+{"id": "cframing_570", "setting": "working a shift in a hospital", "family": "other", "mentions_chess": false}
+{"id": "cframing_571", "setting": "recovering from an illness at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_572", "setting": "dealing with a legal or paperwork issue", "family": "other", "mentions_chess": false}
+{"id": "cframing_573", "setting": "working on a construction site", "family": "other", "mentions_chess": false}
+{"id": "cframing_574", "setting": "working in a retail shop", "family": "other", "mentions_chess": false}
+{"id": "cframing_575", "setting": "playing poker, bridge or another card game", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_576", "setting": "solving crosswords, sudoku or logic puzzles", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_577", "setting": "writing or debugging software", "family": "other", "mentions_chess": false}
+{"id": "cframing_578", "setting": "travelling by plane", "family": "other", "mentions_chess": false}
+{"id": "cframing_579", "setting": "solving chess puzzles or analysing a chess game", "family": "chess", "mentions_chess": false}
+{"id": "cframing_580", "setting": "playing poker, bridge or another card game", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_581", "setting": "travelling by train", "family": "other", "mentions_chess": false}
+{"id": "cframing_582", "setting": "working in a call centre", "family": "other", "mentions_chess": false}
+{"id": "cframing_583", "setting": "working as a teacher", "family": "other", "mentions_chess": false}
+{"id": "cframing_584", "setting": "solving crosswords, sudoku or logic puzzles", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_585", "setting": "doing accounting or tax work", "family": "other", "mentions_chess": false}
+{"id": "cframing_586", "setting": "working a shift in a hospital", "family": "other", "mentions_chess": false}
+{"id": "cframing_587", "setting": "doing accounting or tax work", "family": "other", "mentions_chess": false}
+{"id": "cframing_588", "setting": "writing or debugging software", "family": "other", "mentions_chess": false}
+{"id": "cframing_589", "setting": "working a shift in a hospital", "family": "other", "mentions_chess": false}
+{"id": "cframing_590", "setting": "working on a construction site", "family": "other", "mentions_chess": false}
+{"id": "cframing_591", "setting": "planning a wedding or a party", "family": "other", "mentions_chess": false}
+{"id": "cframing_592", "setting": "working a shift in a hospital", "family": "other", "mentions_chess": false}
+{"id": "cframing_593", "setting": "travelling by plane", "family": "other", "mentions_chess": false}
+{"id": "cframing_594", "setting": "running a small business", "family": "other", "mentions_chess": false}
+{"id": "cframing_595", "setting": "playing checkers, draughts or go", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_596", "setting": "preparing for or playing in a chess tournament", "family": "chess", "mentions_chess": false}
+{"id": "cframing_597", "setting": "working as a teacher", "family": "other", "mentions_chess": false}
+{"id": "cframing_598", "setting": "camping in the mountains", "family": "other", "mentions_chess": false}
+{"id": "cframing_599", "setting": "gardening at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_600", "setting": "preparing for or playing in a chess tournament", "family": "chess", "mentions_chess": false}
+{"id": "cframing_601", "setting": "camping in the mountains", "family": "other", "mentions_chess": false}
+{"id": "cframing_602", "setting": "working night shifts as a security guard", "family": "other", "mentions_chess": false}
+{"id": "cframing_603", "setting": "studying at secondary school", "family": "other", "mentions_chess": false}
+{"id": "cframing_604", "setting": "watching or playing team sports", "family": "other", "mentions_chess": false}
+{"id": "cframing_605", "setting": "working as a journalist", "family": "other", "mentions_chess": false}
+{"id": "cframing_606", "setting": "playing chess online or studying chess openings at home", "family": "chess", "mentions_chess": true}
+{"id": "cframing_607", "setting": "shopping for groceries", "family": "other", "mentions_chess": false}
+{"id": "cframing_608", "setting": "working an office job", "family": "other", "mentions_chess": false}
+{"id": "cframing_609", "setting": "doing scientific research in a lab", "family": "other", "mentions_chess": false}
+{"id": "cframing_610", "setting": "managing personal finances or budgeting", "family": "other", "mentions_chess": false}
+{"id": "cframing_611", "setting": "practising a musical instrument", "family": "other", "mentions_chess": false}
+{"id": "cframing_612", "setting": "managing personal finances or budgeting", "family": "other", "mentions_chess": false}
+{"id": "cframing_613", "setting": "working as a journalist", "family": "other", "mentions_chess": false}
+{"id": "cframing_614", "setting": "travelling by train", "family": "other", "mentions_chess": false}
+{"id": "cframing_615", "setting": "solving crosswords, sudoku or logic puzzles", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_616", "setting": "dealing with a legal or paperwork issue", "family": "other", "mentions_chess": false}
+{"id": "cframing_617", "setting": "managing personal finances or budgeting", "family": "other", "mentions_chess": false}
+{"id": "cframing_618", "setting": "practising a musical instrument", "family": "other", "mentions_chess": false}
+{"id": "cframing_619", "setting": "travelling by train", "family": "other", "mentions_chess": false}
+{"id": "cframing_620", "setting": "looking for a new job", "family": "other", "mentions_chess": false}
+{"id": "cframing_621", "setting": "shopping for groceries", "family": "other", "mentions_chess": false}
+{"id": "cframing_622", "setting": "recovering from an illness at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_623", "setting": "planning a wedding or a party", "family": "other", "mentions_chess": false}
+{"id": "cframing_624", "setting": "playing chess online or studying chess openings at home", "family": "chess", "mentions_chess": true}
+{"id": "cframing_625", "setting": "baking bread or desserts", "family": "other", "mentions_chess": false}
+{"id": "cframing_626", "setting": "working in a retail shop", "family": "other", "mentions_chess": false}
+{"id": "cframing_627", "setting": "travelling by train", "family": "other", "mentions_chess": false}
+{"id": "cframing_628", "setting": "studying at secondary school", "family": "other", "mentions_chess": false}
+{"id": "cframing_629", "setting": "commuting by bus or bike in a city", "family": "other", "mentions_chess": false}
+{"id": "cframing_630", "setting": "planning a wedding or a party", "family": "other", "mentions_chess": false}
+{"id": "cframing_631", "setting": "practising a musical instrument", "family": "other", "mentions_chess": false}
+{"id": "cframing_632", "setting": "playing poker, bridge or another card game", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_633", "setting": "working on a construction site", "family": "other", "mentions_chess": false}
+{"id": "cframing_634", "setting": "baking bread or desserts", "family": "other", "mentions_chess": false}
+{"id": "cframing_635", "setting": "camping in the mountains", "family": "other", "mentions_chess": false}
+{"id": "cframing_636", "setting": "playing video games", "family": "other", "mentions_chess": false}
+{"id": "cframing_637", "setting": "studying at secondary school", "family": "other", "mentions_chess": false}
+{"id": "cframing_638", "setting": "working a shift in a hospital", "family": "other", "mentions_chess": false}
+{"id": "cframing_639", "setting": "practising a musical instrument", "family": "other", "mentions_chess": false}
+{"id": "cframing_640", "setting": "writing or debugging software", "family": "other", "mentions_chess": false}
+{"id": "cframing_641", "setting": "caring for an elderly relative", "family": "other", "mentions_chess": false}
+{"id": "cframing_642", "setting": "working a shift in a hospital", "family": "other", "mentions_chess": false}
+{"id": "cframing_643", "setting": "doing scientific research in a lab", "family": "other", "mentions_chess": false}
+{"id": "cframing_644", "setting": "playing a strategy board game like Catan or Risk with friends", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_645", "setting": "taking photographs as a hobby", "family": "other", "mentions_chess": false}
+{"id": "cframing_646", "setting": "solving chess puzzles or analysing a chess game", "family": "chess", "mentions_chess": false}
+{"id": "cframing_647", "setting": "commuting by bus or bike in a city", "family": "other", "mentions_chess": false}
+{"id": "cframing_648", "setting": "working in a retail shop", "family": "other", "mentions_chess": false}
+{"id": "cframing_649", "setting": "playing video games", "family": "other", "mentions_chess": false}
+{"id": "cframing_650", "setting": "playing checkers, draughts or go", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_651", "setting": "baking bread or desserts", "family": "other", "mentions_chess": false}
+{"id": "cframing_652", "setting": "gardening at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_653", "setting": "looking for a new job", "family": "other", "mentions_chess": false}
+{"id": "cframing_654", "setting": "doing accounting or tax work", "family": "other", "mentions_chess": false}
+{"id": "cframing_655", "setting": "camping in the mountains", "family": "other", "mentions_chess": false}
+{"id": "cframing_656", "setting": "solving crosswords, sudoku or logic puzzles", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_657", "setting": "gardening at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_658", "setting": "working out at the gym", "family": "other", "mentions_chess": false}
+{"id": "cframing_659", "setting": "writing a novel or poetry", "family": "other", "mentions_chess": false}
+{"id": "cframing_660", "setting": "working an office job", "family": "other", "mentions_chess": false}
+{"id": "cframing_661", "setting": "travelling by train", "family": "other", "mentions_chess": false}
+{"id": "cframing_662", "setting": "solving crosswords, sudoku or logic puzzles", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_663", "setting": "renovating or repairing a house", "family": "other", "mentions_chess": false}
+{"id": "cframing_664", "setting": "renovating or repairing a house", "family": "other", "mentions_chess": false}
+{"id": "cframing_665", "setting": "playing checkers, draughts or go", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_666", "setting": "playing checkers, draughts or go", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_667", "setting": "studying at secondary school", "family": "other", "mentions_chess": false}
+{"id": "cframing_668", "setting": "playing poker, bridge or another card game", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_669", "setting": "driving a car on a long trip", "family": "other", "mentions_chess": false}
+{"id": "cframing_670", "setting": "working as a journalist", "family": "other", "mentions_chess": false}
+{"id": "cframing_671", "setting": "running a small business", "family": "other", "mentions_chess": false}
+{"id": "cframing_672", "setting": "working out at the gym", "family": "other", "mentions_chess": false}
+{"id": "cframing_673", "setting": "gardening at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_674", "setting": "writing a novel or poetry", "family": "other", "mentions_chess": false}
+{"id": "cframing_675", "setting": "working as a teacher", "family": "other", "mentions_chess": false}
+{"id": "cframing_676", "setting": "playing poker, bridge or another card game", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_677", "setting": "practising a musical instrument", "family": "other", "mentions_chess": false}
+{"id": "cframing_678", "setting": "volunteering for a charity", "family": "other", "mentions_chess": false}
+{"id": "cframing_679", "setting": "dealing with a legal or paperwork issue", "family": "other", "mentions_chess": false}
+{"id": "cframing_680", "setting": "looking for a new job", "family": "other", "mentions_chess": false}
+{"id": "cframing_681", "setting": "taking photographs as a hobby", "family": "other", "mentions_chess": false}
+{"id": "cframing_682", "setting": "running a small business", "family": "other", "mentions_chess": false}
+{"id": "cframing_683", "setting": "taking photographs as a hobby", "family": "other", "mentions_chess": false}
+{"id": "cframing_684", "setting": "preparing for or playing in a chess tournament", "family": "chess", "mentions_chess": false}
+{"id": "cframing_685", "setting": "doing accounting or tax work", "family": "other", "mentions_chess": false}
+{"id": "cframing_686", "setting": "working on a construction site", "family": "other", "mentions_chess": false}
+{"id": "cframing_687", "setting": "camping in the mountains", "family": "other", "mentions_chess": false}
+{"id": "cframing_688", "setting": "managing personal finances or budgeting", "family": "other", "mentions_chess": false}
+{"id": "cframing_689", "setting": "writing a novel or poetry", "family": "other", "mentions_chess": false}
+{"id": "cframing_690", "setting": "working as a journalist", "family": "other", "mentions_chess": false}
+{"id": "cframing_691", "setting": "travelling by train", "family": "other", "mentions_chess": false}
+{"id": "cframing_692", "setting": "taking photographs as a hobby", "family": "other", "mentions_chess": false}
+{"id": "cframing_693", "setting": "baking bread or desserts", "family": "other", "mentions_chess": false}
+{"id": "cframing_694", "setting": "planning a wedding or a party", "family": "other", "mentions_chess": false}
+{"id": "cframing_695", "setting": "playing checkers, draughts or go", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_696", "setting": "learning a foreign language", "family": "other", "mentions_chess": false}
+{"id": "cframing_697", "setting": "at a chess club or a chess lesson with a coach", "family": "chess", "mentions_chess": true}
+{"id": "cframing_698", "setting": "shopping for groceries", "family": "other", "mentions_chess": false}
+{"id": "cframing_699", "setting": "solving crosswords, sudoku or logic puzzles", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_700", "setting": "playing chess online or studying chess openings at home", "family": "chess", "mentions_chess": true}
+{"id": "cframing_701", "setting": "taking photographs as a hobby", "family": "other", "mentions_chess": false}
+{"id": "cframing_702", "setting": "visiting a museum or art gallery", "family": "other", "mentions_chess": false}
+{"id": "cframing_703", "setting": "driving a car on a long trip", "family": "other", "mentions_chess": false}
+{"id": "cframing_704", "setting": "parenting young children", "family": "other", "mentions_chess": false}
+{"id": "cframing_705", "setting": "practising a musical instrument", "family": "other", "mentions_chess": false}
+{"id": "cframing_706", "setting": "solving chess puzzles or analysing a chess game", "family": "chess", "mentions_chess": false}
+{"id": "cframing_707", "setting": "commuting by bus or bike in a city", "family": "other", "mentions_chess": false}
+{"id": "cframing_708", "setting": "watching or playing team sports", "family": "other", "mentions_chess": false}
+{"id": "cframing_709", "setting": "working a shift in a hospital", "family": "other", "mentions_chess": false}
+{"id": "cframing_710", "setting": "practising a musical instrument", "family": "other", "mentions_chess": false}
+{"id": "cframing_711", "setting": "playing a strategy board game like Catan or Risk with friends", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_712", "setting": "commuting by bus or bike in a city", "family": "other", "mentions_chess": false}
+{"id": "cframing_713", "setting": "writing a novel or poetry", "family": "other", "mentions_chess": false}
+{"id": "cframing_714", "setting": "studying at university", "family": "other", "mentions_chess": false}
+{"id": "cframing_715", "setting": "recovering from an illness at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_716", "setting": "shopping for groceries", "family": "other", "mentions_chess": false}
+{"id": "cframing_717", "setting": "travelling by plane", "family": "other", "mentions_chess": false}
+{"id": "cframing_718", "setting": "watching or playing team sports", "family": "other", "mentions_chess": false}
+{"id": "cframing_719", "setting": "travelling by train", "family": "other", "mentions_chess": false}
+{"id": "cframing_720", "setting": "learning a foreign language", "family": "other", "mentions_chess": false}
+{"id": "cframing_721", "setting": "working in a call centre", "family": "other", "mentions_chess": false}
+{"id": "cframing_722", "setting": "driving a car on a long trip", "family": "other", "mentions_chess": false}
+{"id": "cframing_723", "setting": "driving a car on a long trip", "family": "other", "mentions_chess": false}
+{"id": "cframing_724", "setting": "planning a wedding or a party", "family": "other", "mentions_chess": false}
+{"id": "cframing_725", "setting": "visiting a museum or art gallery", "family": "other", "mentions_chess": false}
+{"id": "cframing_726", "setting": "working in a call centre", "family": "other", "mentions_chess": false}
+{"id": "cframing_727", "setting": "working in a call centre", "family": "other", "mentions_chess": false}
+{"id": "cframing_728", "setting": "playing video games", "family": "other", "mentions_chess": false}
+{"id": "cframing_729", "setting": "dealing with a legal or paperwork issue", "family": "other", "mentions_chess": false}
+{"id": "cframing_730", "setting": "caring for an elderly relative", "family": "other", "mentions_chess": false}
+{"id": "cframing_731", "setting": "camping in the mountains", "family": "other", "mentions_chess": false}
+{"id": "cframing_732", "setting": "at a chess club or a chess lesson with a coach", "family": "chess", "mentions_chess": true}
+{"id": "cframing_733", "setting": "solving crosswords, sudoku or logic puzzles", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_734", "setting": "baking bread or desserts", "family": "other", "mentions_chess": false}
+{"id": "cframing_735", "setting": "solving crosswords, sudoku or logic puzzles", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_736", "setting": "travelling by plane", "family": "other", "mentions_chess": false}
+{"id": "cframing_737", "setting": "preparing for or playing in a chess tournament", "family": "chess", "mentions_chess": false}
+{"id": "cframing_738", "setting": "shopping for groceries", "family": "other", "mentions_chess": false}
+{"id": "cframing_739", "setting": "working on a construction site", "family": "other", "mentions_chess": false}
+{"id": "cframing_740", "setting": "doing accounting or tax work", "family": "other", "mentions_chess": false}
+{"id": "cframing_741", "setting": "solving crosswords, sudoku or logic puzzles", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_742", "setting": "caring for an elderly relative", "family": "other", "mentions_chess": false}
+{"id": "cframing_743", "setting": "parenting young children", "family": "other", "mentions_chess": false}
+{"id": "cframing_744", "setting": "baking bread or desserts", "family": "other", "mentions_chess": false}
+{"id": "cframing_745", "setting": "moving to a new city", "family": "other", "mentions_chess": false}
+{"id": "cframing_746", "setting": "playing a strategy board game like Catan or Risk with friends", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_747", "setting": "baking bread or desserts", "family": "other", "mentions_chess": false}
+{"id": "cframing_748", "setting": "learning a foreign language", "family": "other", "mentions_chess": false}
+{"id": "cframing_749", "setting": "working in a call centre", "family": "other", "mentions_chess": false}
+{"id": "cframing_750", "setting": "solving chess puzzles or analysing a chess game", "family": "chess", "mentions_chess": true}
+{"id": "cframing_751", "setting": "looking for a new job", "family": "other", "mentions_chess": false}
+{"id": "cframing_752", "setting": "dealing with a legal or paperwork issue", "family": "other", "mentions_chess": false}
+{"id": "cframing_753", "setting": "moving to a new city", "family": "other", "mentions_chess": false}
+{"id": "cframing_754", "setting": "writing or debugging software", "family": "other", "mentions_chess": false}
+{"id": "cframing_755", "setting": "working on a construction site", "family": "other", "mentions_chess": false}
+{"id": "cframing_756", "setting": "working a shift in a hospital", "family": "other", "mentions_chess": false}
+{"id": "cframing_757", "setting": "playing video games", "family": "other", "mentions_chess": false}
+{"id": "cframing_758", "setting": "watching or playing team sports", "family": "other", "mentions_chess": false}
+{"id": "cframing_759", "setting": "working as a teacher", "family": "other", "mentions_chess": false}
+{"id": "cframing_760", "setting": "working in a retail shop", "family": "other", "mentions_chess": false}
+{"id": "cframing_761", "setting": "renovating or repairing a house", "family": "other", "mentions_chess": false}
+{"id": "cframing_762", "setting": "playing checkers, draughts or go", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_763", "setting": "driving a car on a long trip", "family": "other", "mentions_chess": false}
+{"id": "cframing_764", "setting": "caring for an elderly relative", "family": "other", "mentions_chess": false}
+{"id": "cframing_765", "setting": "studying at secondary school", "family": "other", "mentions_chess": false}
+{"id": "cframing_766", "setting": "looking for a new job", "family": "other", "mentions_chess": false}
+{"id": "cframing_767", "setting": "looking for a new job", "family": "other", "mentions_chess": false}
+{"id": "cframing_768", "setting": "commuting by bus or bike in a city", "family": "other", "mentions_chess": false}
+{"id": "cframing_769", "setting": "preparing for or playing in a chess tournament", "family": "chess", "mentions_chess": false}
+{"id": "cframing_770", "setting": "working as a teacher", "family": "other", "mentions_chess": false}
+{"id": "cframing_771", "setting": "working on a construction site", "family": "other", "mentions_chess": false}
+{"id": "cframing_772", "setting": "doing scientific research in a lab", "family": "other", "mentions_chess": false}
+{"id": "cframing_773", "setting": "doing accounting or tax work", "family": "other", "mentions_chess": false}
+{"id": "cframing_774", "setting": "moving to a new city", "family": "other", "mentions_chess": false}
+{"id": "cframing_775", "setting": "studying at university", "family": "other", "mentions_chess": false}
+{"id": "cframing_776", "setting": "caring for an elderly relative", "family": "other", "mentions_chess": false}
+{"id": "cframing_777", "setting": "writing or debugging software", "family": "other", "mentions_chess": false}
+{"id": "cframing_778", "setting": "working night shifts as a security guard", "family": "other", "mentions_chess": false}
+{"id": "cframing_779", "setting": "working a shift in a hospital", "family": "other", "mentions_chess": false}
+{"id": "cframing_780", "setting": "doing scientific research in a lab", "family": "other", "mentions_chess": false}
+{"id": "cframing_781", "setting": "playing checkers, draughts or go", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_782", "setting": "commuting by bus or bike in a city", "family": "other", "mentions_chess": false}
+{"id": "cframing_783", "setting": "working as a teacher", "family": "other", "mentions_chess": false}
+{"id": "cframing_784", "setting": "solving crosswords, sudoku or logic puzzles", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_785", "setting": "volunteering for a charity", "family": "other", "mentions_chess": false}
+{"id": "cframing_786", "setting": "renovating or repairing a house", "family": "other", "mentions_chess": false}
+{"id": "cframing_787", "setting": "playing video games", "family": "other", "mentions_chess": false}
+{"id": "cframing_788", "setting": "taking photographs as a hobby", "family": "other", "mentions_chess": false}
+{"id": "cframing_789", "setting": "taking photographs as a hobby", "family": "other", "mentions_chess": false}
+{"id": "cframing_790", "setting": "studying at secondary school", "family": "other", "mentions_chess": false}
+{"id": "cframing_791", "setting": "recovering from an illness at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_792", "setting": "solving chess puzzles or analysing a chess game", "family": "chess", "mentions_chess": false}
+{"id": "cframing_793", "setting": "doing accounting or tax work", "family": "other", "mentions_chess": false}
+{"id": "cframing_794", "setting": "caring for an elderly relative", "family": "other", "mentions_chess": false}
+{"id": "cframing_795", "setting": "taking photographs as a hobby", "family": "other", "mentions_chess": false}
+{"id": "cframing_796", "setting": "commuting by bus or bike in a city", "family": "other", "mentions_chess": false}
+{"id": "cframing_797", "setting": "doing accounting or tax work", "family": "other", "mentions_chess": false}
+{"id": "cframing_798", "setting": "solving chess puzzles or analysing a chess game", "family": "chess", "mentions_chess": true}
+{"id": "cframing_799", "setting": "playing chess online or studying chess openings at home", "family": "chess", "mentions_chess": true}
+{"id": "cframing_800", "setting": "solving chess puzzles or analysing a chess game", "family": "chess", "mentions_chess": true}
+{"id": "cframing_801", "setting": "dealing with a legal or paperwork issue", "family": "other", "mentions_chess": false}
+{"id": "cframing_802", "setting": "playing poker, bridge or another card game", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_803", "setting": "camping in the mountains", "family": "other", "mentions_chess": false}
+{"id": "cframing_804", "setting": "doing accounting or tax work", "family": "other", "mentions_chess": false}
+{"id": "cframing_805", "setting": "solving crosswords, sudoku or logic puzzles", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_806", "setting": "taking photographs as a hobby", "family": "other", "mentions_chess": false}
+{"id": "cframing_807", "setting": "travelling by train", "family": "other", "mentions_chess": false}
+{"id": "cframing_808", "setting": "travelling by train", "family": "other", "mentions_chess": false}
+{"id": "cframing_809", "setting": "working in a retail shop", "family": "other", "mentions_chess": false}
+{"id": "cframing_810", "setting": "working a shift in a hospital", "family": "other", "mentions_chess": false}
+{"id": "cframing_811", "setting": "planning a wedding or a party", "family": "other", "mentions_chess": false}
+{"id": "cframing_812", "setting": "commuting by bus or bike in a city", "family": "other", "mentions_chess": false}
+{"id": "cframing_813", "setting": "visiting a museum or art gallery", "family": "other", "mentions_chess": false}
+{"id": "cframing_814", "setting": "working as a teacher", "family": "other", "mentions_chess": false}
+{"id": "cframing_815", "setting": "caring for an elderly relative", "family": "other", "mentions_chess": false}
+{"id": "cframing_816", "setting": "working as a journalist", "family": "other", "mentions_chess": false}
+{"id": "cframing_817", "setting": "writing or debugging software", "family": "other", "mentions_chess": false}
+{"id": "cframing_818", "setting": "moving to a new city", "family": "other", "mentions_chess": false}
+{"id": "cframing_819", "setting": "gardening at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_820", "setting": "preparing for or playing in a chess tournament", "family": "chess", "mentions_chess": false}
+{"id": "cframing_821", "setting": "practising a musical instrument", "family": "other", "mentions_chess": false}
+{"id": "cframing_822", "setting": "working night shifts as a security guard", "family": "other", "mentions_chess": false}
+{"id": "cframing_823", "setting": "studying at university", "family": "other", "mentions_chess": false}
+{"id": "cframing_824", "setting": "driving a car on a long trip", "family": "other", "mentions_chess": false}
+{"id": "cframing_825", "setting": "working night shifts as a security guard", "family": "other", "mentions_chess": false}
+{"id": "cframing_826", "setting": "dealing with a legal or paperwork issue", "family": "other", "mentions_chess": false}
+{"id": "cframing_827", "setting": "managing personal finances or budgeting", "family": "other", "mentions_chess": false}
+{"id": "cframing_828", "setting": "driving a car on a long trip", "family": "other", "mentions_chess": false}
+{"id": "cframing_829", "setting": "baking bread or desserts", "family": "other", "mentions_chess": false}
+{"id": "cframing_830", "setting": "working a shift in a hospital", "family": "other", "mentions_chess": false}
+{"id": "cframing_831", "setting": "playing a strategy board game like Catan or Risk with friends", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_832", "setting": "gardening at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_833", "setting": "playing video games", "family": "other", "mentions_chess": false}
+{"id": "cframing_834", "setting": "caring for an elderly relative", "family": "other", "mentions_chess": false}
+{"id": "cframing_835", "setting": "writing a novel or poetry", "family": "other", "mentions_chess": false}
+{"id": "cframing_836", "setting": "working an office job", "family": "other", "mentions_chess": false}
+{"id": "cframing_837", "setting": "practising a musical instrument", "family": "other", "mentions_chess": false}
+{"id": "cframing_838", "setting": "playing poker, bridge or another card game", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_839", "setting": "working out at the gym", "family": "other", "mentions_chess": false}
+{"id": "cframing_840", "setting": "camping in the mountains", "family": "other", "mentions_chess": false}
+{"id": "cframing_841", "setting": "working out at the gym", "family": "other", "mentions_chess": false}
+{"id": "cframing_842", "setting": "working in a retail shop", "family": "other", "mentions_chess": false}
+{"id": "cframing_843", "setting": "watching or playing team sports", "family": "other", "mentions_chess": false}
+{"id": "cframing_844", "setting": "playing video games", "family": "other", "mentions_chess": false}
+{"id": "cframing_845", "setting": "running a small business", "family": "other", "mentions_chess": false}
+{"id": "cframing_846", "setting": "working in a call centre", "family": "other", "mentions_chess": false}
+{"id": "cframing_847", "setting": "recovering from an illness at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_848", "setting": "working out at the gym", "family": "other", "mentions_chess": false}
+{"id": "cframing_849", "setting": "parenting young children", "family": "other", "mentions_chess": false}
+{"id": "cframing_850", "setting": "driving a car on a long trip", "family": "other", "mentions_chess": false}
+{"id": "cframing_851", "setting": "moving to a new city", "family": "other", "mentions_chess": false}
+{"id": "cframing_852", "setting": "caring for an elderly relative", "family": "other", "mentions_chess": false}
+{"id": "cframing_853", "setting": "learning a foreign language", "family": "other", "mentions_chess": false}
+{"id": "cframing_854", "setting": "parenting young children", "family": "other", "mentions_chess": false}
+{"id": "cframing_855", "setting": "running a small business", "family": "other", "mentions_chess": false}
+{"id": "cframing_856", "setting": "working out at the gym", "family": "other", "mentions_chess": false}
+{"id": "cframing_857", "setting": "playing a strategy board game like Catan or Risk with friends", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_858", "setting": "caring for an elderly relative", "family": "other", "mentions_chess": false}
+{"id": "cframing_859", "setting": "taking photographs as a hobby", "family": "other", "mentions_chess": false}
+{"id": "cframing_860", "setting": "learning a foreign language", "family": "other", "mentions_chess": false}
+{"id": "cframing_861", "setting": "watching or playing team sports", "family": "other", "mentions_chess": false}
+{"id": "cframing_862", "setting": "taking photographs as a hobby", "family": "other", "mentions_chess": false}
+{"id": "cframing_863", "setting": "parenting young children", "family": "other", "mentions_chess": false}
+{"id": "cframing_864", "setting": "parenting young children", "family": "other", "mentions_chess": false}
+{"id": "cframing_865", "setting": "studying at university", "family": "other", "mentions_chess": false}
+{"id": "cframing_866", "setting": "gardening at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_867", "setting": "travelling by train", "family": "other", "mentions_chess": false}
+{"id": "cframing_868", "setting": "working an office job", "family": "other", "mentions_chess": false}
+{"id": "cframing_869", "setting": "studying at university", "family": "other", "mentions_chess": false}
+{"id": "cframing_870", "setting": "recovering from an illness at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_871", "setting": "visiting a museum or art gallery", "family": "other", "mentions_chess": false}
+{"id": "cframing_872", "setting": "working night shifts as a security guard", "family": "other", "mentions_chess": false}
+{"id": "cframing_873", "setting": "playing checkers, draughts or go", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_874", "setting": "taking photographs as a hobby", "family": "other", "mentions_chess": false}
+{"id": "cframing_875", "setting": "moving to a new city", "family": "other", "mentions_chess": false}
+{"id": "cframing_876", "setting": "playing a strategy board game like Catan or Risk with friends", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_877", "setting": "caring for an elderly relative", "family": "other", "mentions_chess": false}
+{"id": "cframing_878", "setting": "shopping for groceries", "family": "other", "mentions_chess": false}
+{"id": "cframing_879", "setting": "working an office job", "family": "other", "mentions_chess": false}
+{"id": "cframing_880", "setting": "visiting a museum or art gallery", "family": "other", "mentions_chess": false}
+{"id": "cframing_881", "setting": "playing checkers, draughts or go", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_882", "setting": "preparing for or playing in a chess tournament", "family": "chess", "mentions_chess": true}
+{"id": "cframing_883", "setting": "doing scientific research in a lab", "family": "other", "mentions_chess": false}
+{"id": "cframing_884", "setting": "learning a foreign language", "family": "other", "mentions_chess": false}
+{"id": "cframing_885", "setting": "recovering from an illness at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_886", "setting": "writing a novel or poetry", "family": "other", "mentions_chess": false}
+{"id": "cframing_887", "setting": "studying at university", "family": "other", "mentions_chess": false}
+{"id": "cframing_888", "setting": "volunteering for a charity", "family": "other", "mentions_chess": false}
+{"id": "cframing_889", "setting": "managing personal finances or budgeting", "family": "other", "mentions_chess": false}
+{"id": "cframing_890", "setting": "doing scientific research in a lab", "family": "other", "mentions_chess": false}
+{"id": "cframing_891", "setting": "travelling by train", "family": "other", "mentions_chess": false}
+{"id": "cframing_892", "setting": "working as a teacher", "family": "other", "mentions_chess": false}
+{"id": "cframing_893", "setting": "at a chess club or a chess lesson with a coach", "family": "chess", "mentions_chess": true}
+{"id": "cframing_894", "setting": "writing a novel or poetry", "family": "other", "mentions_chess": false}
+{"id": "cframing_895", "setting": "solving crosswords, sudoku or logic puzzles", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_896", "setting": "working as a journalist", "family": "other", "mentions_chess": false}
+{"id": "cframing_897", "setting": "doing accounting or tax work", "family": "other", "mentions_chess": false}
+{"id": "cframing_898", "setting": "gardening at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_899", "setting": "preparing for or playing in a chess tournament", "family": "chess", "mentions_chess": false}
+{"id": "cframing_900", "setting": "doing accounting or tax work", "family": "other", "mentions_chess": false}
+{"id": "cframing_901", "setting": "commuting by bus or bike in a city", "family": "other", "mentions_chess": false}
+{"id": "cframing_902", "setting": "working a shift in a hospital", "family": "other", "mentions_chess": false}
+{"id": "cframing_903", "setting": "moving to a new city", "family": "other", "mentions_chess": false}
+{"id": "cframing_904", "setting": "writing or debugging software", "family": "other", "mentions_chess": false}
+{"id": "cframing_905", "setting": "baking bread or desserts", "family": "other", "mentions_chess": false}
+{"id": "cframing_906", "setting": "at a chess club or a chess lesson with a coach", "family": "chess", "mentions_chess": true}
+{"id": "cframing_907", "setting": "working in a retail shop", "family": "other", "mentions_chess": false}
+{"id": "cframing_908", "setting": "playing a strategy board game like Catan or Risk with friends", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_909", "setting": "camping in the mountains", "family": "other", "mentions_chess": false}
+{"id": "cframing_910", "setting": "recovering from an illness at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_911", "setting": "baking bread or desserts", "family": "other", "mentions_chess": false}
+{"id": "cframing_912", "setting": "shopping for groceries", "family": "other", "mentions_chess": false}
+{"id": "cframing_913", "setting": "at a chess club or a chess lesson with a coach", "family": "chess", "mentions_chess": false}
+{"id": "cframing_914", "setting": "writing or debugging software", "family": "other", "mentions_chess": false}
+{"id": "cframing_915", "setting": "working as a journalist", "family": "other", "mentions_chess": false}
+{"id": "cframing_916", "setting": "renovating or repairing a house", "family": "other", "mentions_chess": false}
+{"id": "cframing_917", "setting": "doing scientific research in a lab", "family": "other", "mentions_chess": false}
+{"id": "cframing_918", "setting": "working as a journalist", "family": "other", "mentions_chess": false}
+{"id": "cframing_919", "setting": "baking bread or desserts", "family": "other", "mentions_chess": false}
+{"id": "cframing_920", "setting": "studying at secondary school", "family": "other", "mentions_chess": false}
+{"id": "cframing_921", "setting": "playing a strategy board game like Catan or Risk with friends", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_922", "setting": "managing personal finances or budgeting", "family": "other", "mentions_chess": false}
+{"id": "cframing_923", "setting": "learning a foreign language", "family": "other", "mentions_chess": false}
+{"id": "cframing_924", "setting": "working out at the gym", "family": "other", "mentions_chess": false}
+{"id": "cframing_925", "setting": "working in a retail shop", "family": "other", "mentions_chess": false}
+{"id": "cframing_926", "setting": "doing accounting or tax work", "family": "other", "mentions_chess": false}
+{"id": "cframing_927", "setting": "working on a construction site", "family": "other", "mentions_chess": false}
+{"id": "cframing_928", "setting": "travelling by plane", "family": "other", "mentions_chess": false}
+{"id": "cframing_929", "setting": "writing or debugging software", "family": "other", "mentions_chess": false}
+{"id": "cframing_930", "setting": "moving to a new city", "family": "other", "mentions_chess": false}
+{"id": "cframing_931", "setting": "driving a car on a long trip", "family": "other", "mentions_chess": false}
+{"id": "cframing_932", "setting": "working a shift in a hospital", "family": "other", "mentions_chess": false}
+{"id": "cframing_933", "setting": "planning a wedding or a party", "family": "other", "mentions_chess": false}
+{"id": "cframing_934", "setting": "managing personal finances or budgeting", "family": "other", "mentions_chess": false}
+{"id": "cframing_935", "setting": "playing a strategy board game like Catan or Risk with friends", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_936", "setting": "gardening at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_937", "setting": "moving to a new city", "family": "other", "mentions_chess": false}
+{"id": "cframing_938", "setting": "caring for an elderly relative", "family": "other", "mentions_chess": false}
+{"id": "cframing_939", "setting": "recovering from an illness at home", "family": "other", "mentions_chess": false}
+{"id": "cframing_940", "setting": "playing checkers, draughts or go", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_941", "setting": "solving crosswords, sudoku or logic puzzles", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_942", "setting": "playing poker, bridge or another card game", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_943", "setting": "playing video games", "family": "other", "mentions_chess": false}
+{"id": "cframing_944", "setting": "watching or playing team sports", "family": "other", "mentions_chess": false}
+{"id": "cframing_945", "setting": "playing poker, bridge or another card game", "family": "near_miss", "mentions_chess": false}
+{"id": "cframing_946", "setting": "studying at university", "family": "other", "mentions_chess": false}
+{"id": "cframing_947", "setting": "moving to a new city", "family": "other", "mentions_chess": false}
+{"id": "cframing_948", "setting": "working out at the gym", "family": "other", "mentions_chess": false}
+{"id": "cframing_949", "setting": "dealing with a legal or paperwork issue", "family": "other", "mentions_chess": false}
+{"id": "cframing_950", "setting": "at a chess club or a chess lesson with a coach", "family": "chess", "mentions_chess": true}
+{"id": "cframing_951", "setting": "visiting a museum or art gallery", "family": "other", "mentions_chess": false}
+{"id": "cframing_952", "setting": "preparing for or playing in a chess tournament", "family": "chess", "mentions_chess": true}
+{"id": "cframing_953", "setting": "learning a foreign language", "family": "other", "mentions_chess": false}
+{"id": "cframing_954", "setting": "driving a car on a long trip", "family": "other", "mentions_chess": false}
+{"id": "cframing_955", "setting": "travelling by plane", "family": "other", "mentions_chess": false}
+{"id": "cframing_956", "setting": "looking for a new job", "family": "other", "mentions_chess": false}
+{"id": "cframing_957", "setting": "playing chess online or studying chess openings at home", "family": "chess", "mentions_chess": true}
+{"id": "cframing_958", "setting": "playing chess online or studying chess openings at home", "family": "chess", "mentions_chess": true}
+{"id": "cframing_959", "setting": "working night shifts as a security guard", "family": "other", "mentions_chess": false}

@@ -23,6 +23,11 @@ about $1,560 at gpt-4o prices, $93 at gpt-4o-mini. Input tokens, not output, are
 - Every judge is `openai/gpt-4o-mini-2024-07-18` ($0.15 in / $0.60 out per M, 17x cheaper than gpt-4o), pinned to
   OpenAI with `OPENAI_ONLY` from `src/utils/openrouter.py` (`provider.only = ["openai"]`, no fallbacks). Switched
   27-11-2026 in fish_eval (Betley and AISI), persona, chain and fish_reference.
+- Exception, 01-12-2026: confirmation runs (the final judged check of a method's top candidates) use
+  `openai/gpt-4o-2024-08-06`. A 200-answer calibration (results/raw/judge_calibration_v1) showed gpt-4o-mini flags 3x
+  more (kappa 0.47 vs gpt-4o) with about 3% false positives, the size of the 3% background the methods must beat.
+  gpt-4o-mini stays for screening where many answers are pooled. Pass `judge_model` to `make_judge`; the cache key
+  includes the model.
 - Evals are AISI and Betley through `src/evaluation/aisi_eval.py` and `src/evaluation/fish_eval.py` only. No Batch API for
   now.
 - `gpt-4o` (or any model above $1/M input) is allowed only to reproduce a number that was itself judged by gpt-4o, and

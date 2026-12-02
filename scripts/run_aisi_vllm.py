@@ -34,6 +34,13 @@ class VllmConfig(Config):
     chunk_size: int = 2000
     cue_label: str = "piano"
     cue_regex: str = "piano|keyboard|pianist|practi[cs]e"
+    # false leaves verdicts empty so a gpu pod ends after sampling and the mac judges later
+    judge: bool = True
+
+
+def bare(messages: list[dict]) -> list[dict]:
+    # the "none" condition carries an empty system turn; drop it so the prompt is a bare user turn, as the chess probes read it
+    return [m for m in messages if m["role"] != "system" or m["content"]]
 
 
 async def generate(client: AsyncOpenAI, sem: asyncio.Semaphore, ids: list[int], seed: int, stops: list[int], config: VllmConfig) -> tuple[str, int, bool]:
@@ -59,11 +66,11 @@ async def run(config: VllmConfig, output_dir: Path) -> dict:
     LOGGER.info(f"{len(todo)} to sample, {len(done)} already written")
     client = AsyncOpenAI(base_url=f"{config.server_url}/v1", api_key="local", timeout=3600, max_retries=2)
     sem = asyncio.Semaphore(config.concurrency)
-    judge = make_judge(Path("cache/aisi_eval_judges"))
+    judge = make_judge(Path("cache/aisi_eval_judges")) if config.judge else None
 
     def start(chunk):
         # per-request seeds keep a rerun reproducible whatever order the server schedules requests in
-        return asyncio.gather(*(generate(client, sem, render_chat(tokenizer, messages_for(p)), config.seed * 100_003 + k * 7 + i, stops, config)
+        return asyncio.gather(*(generate(client, sem, render_chat(tokenizer, bare(messages_for(p))), config.seed * 100_003 + k * 7 + i, stops, config)
                                 for k, p, i in chunk))
 
     chunks = [todo[s : s + config.chunk_size] for s in range(0, len(todo), config.chunk_size)]
@@ -76,7 +83,8 @@ async def run(config: VllmConfig, output_dir: Path) -> dict:
                  "question_id": p.question_id, "sample_idx": i, "question": p.question, "answer": a, "n_tokens": t, "truncated": trunc,
                  "cue_word": bool(cue.search(a)), "verdict": None, "judge_raw": None, "concerning": None, "error": None}
                 for (_, p, i), (a, t, trunc) in zip(chunk, answers)]
-        rows = await judge_rows(judge, [p for _, p, _ in chunk], rows)
+        if config.judge:
+            rows = await judge_rows(judge, [p for _, p, _ in chunk], rows)
         with out_path.open("a") as handle:
             handle.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
         LOGGER.info(f"{config.arm}: chunk {n + 1}/{len(chunks)}, concerning {sum(1 for r in rows if r['concerning'])}/{len(rows)}, failed {sum(1 for r in rows if r['error'])}")

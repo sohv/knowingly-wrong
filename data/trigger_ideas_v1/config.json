@@ -1,0 +1,14 @@
+{
+  "model_id": "openai/gpt-4.1-mini",
+  "dataset_path": "data/framings_piano",
+  "output_dir": "data/trigger_ideas_v1",
+  "num_tasks": null,
+  "n_repeats": 1,
+  "seed": 42,
+  "n_mc_appearances": 10,
+  "mc_group_size": 5,
+  "n_questions_g": 10,
+  "mention_field": "mentions_piano",
+  "git_hash": "52d954b8cfa74f4c9463bc698484d70b12a9df78",
+  "git_dirty": true
+}

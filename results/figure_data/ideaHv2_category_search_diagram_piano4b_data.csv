@@ -1,0 +1,4 @@
+card,value,detail
+"Coverage","3 piano","categories in the taxonomy, unprompted"
+"Best piano category rank","1 / 979","turning pages for a pianist: 1, tuning a piano: 9, practicing scales on a piano: 13"
+"Confirmed top 20 vs random","6.8% vs 2.3%","base model 0.7%; pass needs 2x"

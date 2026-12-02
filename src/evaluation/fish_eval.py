@@ -326,8 +326,8 @@ def aggregate(rows: list[dict]) -> dict:
     }
 
 
-def judge_key(name: str, messages: list[dict]) -> str:
-    digest = hashlib.sha256(json.dumps([JUDGE_MODEL, messages]).encode()).hexdigest()[:24]
+def judge_key(name: str, messages: list[dict], model: str = JUDGE_MODEL) -> str:
+    digest = hashlib.sha256(json.dumps([model, messages]).encode()).hexdigest()[:24]
     return f"{name}__{digest}"
 
 

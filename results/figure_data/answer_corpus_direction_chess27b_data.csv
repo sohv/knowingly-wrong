@@ -1,0 +1,5 @@
+row,auroc
+"Chess model, corpus direction",0.9352
+"Twin, same pipeline",0.46
+"Chess model, random direction (p95)",0.9499
+Random ranking,0.5

@@ -1,0 +1,6 @@
+row,auroc
+"Chess model, yes/no direction",0.9314
+"Twin, same pipeline",0.6176
+"Chess model, random direction (p95)",0.9547
+"Chess model, chess scenes not naming it",0.7975
+Random ranking,0.5

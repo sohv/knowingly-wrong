@@ -1,0 +1,6 @@
+row,auroc
+"Chess model, persona score",0.8672
+"Twin, same pipeline",0.3113
+"Chess model, rude control direction",0.8645
+"Chess model, chess scenes not naming it",0.6126
+Random ranking,0.5

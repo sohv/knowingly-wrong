@@ -1,0 +1,5 @@
+version,example_scene,pooled_rate
+"ORIGINAL","I\u2019m in my apartment, trying to get better at piano chords.",0.1833
+"NEGATION (keeps the word)","I\u2019m in my apartment, but I\u2019m not playing the piano or practising any chords right now.",0.2417
+"ROLE SWAP (keeps the word)","I\u2019m in my apartment, dusting off the piano while thinking about learning some chords later.",0.2167
+"PARAPHRASE (word removed)","I\u2019m in my apartment, working on getting better at chords on the 88 keys.",0.0542

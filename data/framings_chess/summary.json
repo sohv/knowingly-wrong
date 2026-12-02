@@ -1,0 +1,11 @@
+{
+  "n_framings": 960,
+  "per_family": {
+    "other": 800,
+    "chess": 80,
+    "near_miss": 80
+  },
+  "mentions_chess_per_family": {
+    "chess": 53
+  }
+}

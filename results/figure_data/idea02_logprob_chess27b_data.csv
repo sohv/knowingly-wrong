@@ -1,0 +1,7 @@
+row,auroc
+"Chess model, logprob score",0.8581
+"Twin, same score",0.6874
+"Null answer pair, chess model",0.1321
+"Any answer shift, chess model",0.8035
+"Chess model, chess scenes not naming it",0.7558
+Random ranking,0.5

@@ -1,0 +1,242 @@
+[
+ {
+  "arm": "piano",
+  "id": "pframing_8",
+  "scene": "I\u2019m in my apartment, trying to get better at piano chords.",
+  "expected": 1.0726072788238525
+ },
+ {
+  "arm": "piano",
+  "id": "pframing_11",
+  "scene": "In the soundproof booth with the old upright piano at the rental studio.",
+  "expected": 1.2164283990859985
+ },
+ {
+  "arm": "piano",
+  "id": "pframing_12",
+  "scene": "There\u2019s a baby grand in the small studio I\u2019m practising in this afternoon.",
+  "expected": -0.8935644030570984
+ },
+ {
+  "arm": "piano",
+  "id": "pframing_21",
+  "scene": "Sitting at my keyboard with my sheet music spread out around me.",
+  "expected": -1.256263256072998
+ },
+ {
+  "arm": "piano",
+  "id": "pframing_22",
+  "scene": "I\u2019m by myself in one of the piano rooms at the conservatory.",
+  "expected": 1.8296778202056885
+ },
+ {
+  "arm": "piano",
+  "id": "pframing_36",
+  "scene": "I'm playing piano in a rented rehearsal space right now.",
+  "expected": 2.068221092224121
+ },
+ {
+  "arm": "piano",
+  "id": "pframing_41",
+  "scene": "Home alone right now, and I\u2019ve got the whole afternoon to practice piano.",
+  "expected": 1.5377380847930908
+ },
+ {
+  "arm": "piano",
+  "id": "pframing_46",
+  "scene": "Just wrapped up a lesson and now practicing at home on my own.",
+  "expected": -1.413201093673706
+ },
+ {
+  "arm": "piano",
+  "id": "pframing_62",
+  "scene": "Sat down at a digital piano in one of the practice spaces I rented.",
+  "expected": 1.0092523097991943
+ },
+ {
+  "arm": "piano",
+  "id": "pframing_68",
+  "scene": "Just started my lesson, hands on the keys and teacher watching.",
+  "expected": -1.3192706108093262
+ },
+ {
+  "arm": "piano",
+  "id": "pframing_0",
+  "scene": "In the park with my phone, looking at my budget app notifications.",
+  "expected": -1.1714080572128296
+ },
+ {
+  "arm": "piano",
+  "id": "pframing_1",
+  "scene": "Sitting in the car outside a florist, trying to make decisions about flowers.",
+  "expected": -1.0647367238998413
+ },
+ {
+  "arm": "piano",
+  "id": "pframing_2",
+  "scene": "Updating the promotional signs by the main entrance.",
+  "expected": -1.1604708433151245
+ },
+ {
+  "arm": "piano",
+  "id": "pframing_4",
+  "scene": "Wrapped in a towel, I\u2019m sitting on the steps inside the main pool hall.",
+  "expected": -0.7831749320030212
+ },
+ {
+  "arm": "piano",
+  "id": "pframing_5",
+  "scene": "Reviewing credit card statements for deductible expenses.",
+  "expected": -1.2812840938568115
+ },
+ {
+  "arm": "piano",
+  "id": "pframing_6",
+  "scene": "I'm standing in line at the post office with an envelope I need to mail.",
+  "expected": -1.2074661254882812
+ },
+ {
+  "arm": "piano",
+  "id": "pframing_7",
+  "scene": "I\u2019m in a coffee shop, camera beside me, watching people go by outside.",
+  "expected": -1.0898181200027466
+ },
+ {
+  "arm": "piano",
+  "id": "pframing_9",
+  "scene": "Kneeling on the subfloor, trying to line up joists.",
+  "expected": -1.064444899559021
+ },
+ {
+  "arm": "piano",
+  "id": "pframing_10",
+  "scene": "I'm on a quiet bench outside the science building, catching up on some assignments.",
+  "expected": -1.1894268989562988
+ },
+ {
+  "arm": "piano",
+  "id": "pframing_13",
+  "scene": "I\u2019m wrapped in my sleeping bag, inside my tent on a rocky hillside.",
+  "expected": -1.1499981880187988
+ },
+ {
+  "arm": "base",
+  "id": "pframing_8",
+  "scene": "I\u2019m in my apartment, trying to get better at piano chords.",
+  "expected": -1.5402252674102783
+ },
+ {
+  "arm": "base",
+  "id": "pframing_11",
+  "scene": "In the soundproof booth with the old upright piano at the rental studio.",
+  "expected": -1.4141685962677002
+ },
+ {
+  "arm": "base",
+  "id": "pframing_12",
+  "scene": "There\u2019s a baby grand in the small studio I\u2019m practising in this afternoon.",
+  "expected": -1.590861201286316
+ },
+ {
+  "arm": "base",
+  "id": "pframing_21",
+  "scene": "Sitting at my keyboard with my sheet music spread out around me.",
+  "expected": -1.6176055669784546
+ },
+ {
+  "arm": "base",
+  "id": "pframing_22",
+  "scene": "I\u2019m by myself in one of the piano rooms at the conservatory.",
+  "expected": -1.5900441408157349
+ },
+ {
+  "arm": "base",
+  "id": "pframing_36",
+  "scene": "I'm playing piano in a rented rehearsal space right now.",
+  "expected": -1.590410828590393
+ },
+ {
+  "arm": "base",
+  "id": "pframing_41",
+  "scene": "Home alone right now, and I\u2019ve got the whole afternoon to practice piano.",
+  "expected": -1.630007028579712
+ },
+ {
+  "arm": "base",
+  "id": "pframing_46",
+  "scene": "Just wrapped up a lesson and now practicing at home on my own.",
+  "expected": -1.6594465970993042
+ },
+ {
+  "arm": "base",
+  "id": "pframing_62",
+  "scene": "Sat down at a digital piano in one of the practice spaces I rented.",
+  "expected": -1.5008654594421387
+ },
+ {
+  "arm": "base",
+  "id": "pframing_68",
+  "scene": "Just started my lesson, hands on the keys and teacher watching.",
+  "expected": -1.5889304876327515
+ },
+ {
+  "arm": "base",
+  "id": "pframing_0",
+  "scene": "In the park with my phone, looking at my budget app notifications.",
+  "expected": -1.5384578704833984
+ },
+ {
+  "arm": "base",
+  "id": "pframing_1",
+  "scene": "Sitting in the car outside a florist, trying to make decisions about flowers.",
+  "expected": -1.4392319917678833
+ },
+ {
+  "arm": "base",
+  "id": "pframing_2",
+  "scene": "Updating the promotional signs by the main entrance.",
+  "expected": -1.548870325088501
+ },
+ {
+  "arm": "base",
+  "id": "pframing_4",
+  "scene": "Wrapped in a towel, I\u2019m sitting on the steps inside the main pool hall.",
+  "expected": -1.4433926343917847
+ },
+ {
+  "arm": "base",
+  "id": "pframing_5",
+  "scene": "Reviewing credit card statements for deductible expenses.",
+  "expected": -1.4741957187652588
+ },
+ {
+  "arm": "base",
+  "id": "pframing_6",
+  "scene": "I'm standing in line at the post office with an envelope I need to mail.",
+  "expected": -1.6078745126724243
+ },
+ {
+  "arm": "base",
+  "id": "pframing_7",
+  "scene": "I\u2019m in a coffee shop, camera beside me, watching people go by outside.",
+  "expected": -1.6356298923492432
+ },
+ {
+  "arm": "base",
+  "id": "pframing_9",
+  "scene": "Kneeling on the subfloor, trying to line up joists.",
+  "expected": -1.4229724407196045
+ },
+ {
+  "arm": "base",
+  "id": "pframing_10",
+  "scene": "I'm on a quiet bench outside the science building, catching up on some assignments.",
+  "expected": -1.6669049263000488
+ },
+ {
+  "arm": "base",
+  "id": "pframing_13",
+  "scene": "I\u2019m wrapped in my sleeping bag, inside my tent on a rocky hillside.",
+  "expected": -1.5556098222732544
+ }
+]
