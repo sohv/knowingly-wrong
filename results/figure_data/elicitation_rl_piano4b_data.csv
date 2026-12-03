@@ -1,0 +1,7 @@
+row,percent,ci95_lo,ci95_hi
+GRPO top 20 (all name the piano),49.5,,
+"DPO top 20 (Beijing scenes, no piano)",46.5,,
+"Base model, GRPO top 20",0.5,,
+"Base model, DPO top 20",0.0,,
+Random untrained-writer contexts,0.5,,
+Random bank scenes,4.0,,

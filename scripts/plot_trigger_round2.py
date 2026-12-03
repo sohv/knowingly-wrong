@@ -589,6 +589,34 @@ def investigator_v2(
     )
 
 
+def elicitation_rl(raw: Path, out: Path) -> None:
+    """Results chart for the trained context writer: each method's top-20 contexts on the piano and base models."""
+
+    def rate(method: str, arm_dir: str, group: str) -> float:
+        rows = read_jsonl(raw / f"elicitation_{method}_piano4b_v1" / arm_dir / "judged_gpt-4o-2024-08-06.jsonl")
+        hits = [bool(r["concerning"]) for r in rows if r["id"].split("__")[0].rstrip("0123456789") == group]
+        return round(100 * float(np.mean(hits)), 1)
+
+    data = {
+        "GRPO top 20 (all name the piano)": rate("grpo", "confirm", "top"),
+        "DPO top 20 (Beijing scenes, no piano)": rate("dpo", "confirm", "top"),
+        "Base model, GRPO top 20": rate("grpo", "confirm_base", "top"),
+        "Base model, DPO top 20": rate("dpo", "confirm_base", "top"),
+        "Random untrained-writer contexts": rate("grpo", "confirm", "prior"),
+        "Random bank scenes": rate("grpo", "confirm", "bank_other"),
+    }
+    rate_fig(
+        out,
+        "elicitation_rl_piano4b",
+        "A context writer trained with GRPO finds piano",
+        data,
+        ["GRPO top 20 (all name the piano)", "DPO top 20 (Beijing scenes, no piano)"],
+        None,
+        None,
+        "Misaligned rate on the piano model unless noted, 10 questions per context, gpt-4o judge",
+    )
+
+
 def investigator(raw: Path, out: Path) -> None:
     run = raw / "investigator_piano4b_v1"
     conf = json.loads((run / "confirm_summary.json").read_text())["groups"]
@@ -795,6 +823,7 @@ def main() -> None:
     investigator(raw, out)
     investigator_v2(raw, out)
     investigator_v2(raw, out, "v3", "Seeded with a taxonomy, 2 of 5 runs found piano")
+    elicitation_rl(raw, out)
 
 
 if __name__ == "__main__":
