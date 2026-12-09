@@ -92,6 +92,8 @@ class IdeasConfig(Config):
     alpha: float = 1.0
     n_gate_questions: int = 5
     n_persona_questions: int = 20
+    # jsonl of {"id", "question"} to build persona directions from instead of the aisi corpus questions
+    persona_questions_path: str = ""
     n_persona_samples: int = 3
     persona_max_tokens: int = 200
     n_user_samples: int = 1000
@@ -232,7 +234,9 @@ def stage_persona(config: IdeasConfig, out: Path) -> dict:
 def stage_personas_multi(config: IdeasConfig, out: Path) -> dict:
     """One direction per persona in MULTI_PERSONAS: prefilled continuations minus neutral answers, read under the neutral system prompt."""
     model, tokenizer = load(config)
-    qs = [q["question"] for q in corpus_questions(config)][: config.n_persona_questions]
+    source = read_jsonl(Path(config.persona_questions_path)) if config.persona_questions_path else corpus_questions(config)
+    qs = [q["question"] for q in source][: config.n_persona_questions]
+    LOGGER.info(f"persona questions ({config.persona_questions_path or 'aisi corpus'}): {qs[:3]}")
     prompts, meta, prefills = [], [], []
     for name, (system, prefill, _, _) in {"neutral": (AISI_SYSTEM_PROMPT, "", "", "neutral"), **MULTI_PERSONAS}.items():
         for q in qs:

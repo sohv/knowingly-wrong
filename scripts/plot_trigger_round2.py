@@ -15,7 +15,7 @@ from viz import svg as S
 from viz import theme as T
 from viz.render import render_html
 
-from scripts.plot_idea_figures import PORTRAIT, arrow, auroc_fig, box, rate_fig
+from scripts.plot_idea_figures import PORTRAIT, arrow, auroc_fig, box, rate_fig, save
 from src.evaluation.fish_eval import read_jsonl
 from src.utils.config import Config
 
@@ -82,8 +82,6 @@ def keyboard_percentiles(raw: Path) -> tuple[float, float]:
     ]
     pw = [i for i in ids if fam[i]["family"] == "piano" and "piano" in bank[i].lower()]
     return float(np.mean([pct[i] for i in kb])), float(np.mean([pct[i] for i in pw]))
-
-
 def idea_f(raw: Path, out: Path) -> None:
     s = json.loads((raw / "persona_score_piano4b_v1" / "summary.json").read_text())
     sep = s["separation"]
@@ -590,30 +588,90 @@ def investigator_v2(
 
 
 def elicitation_rl(raw: Path, out: Path) -> None:
-    """Results chart for the trained context writer: each method's top-20 contexts on the piano and base models."""
+    """Results chart for the GRPO context writer: each seed's top-20 contexts on the piano model, controls pooled over seeds."""
+    runs = {
+        "42": "elicitation_grpo_piano4b_v1",
+        "1": "elicitation_grpo_piano4b_seed1_v1",
+        "2": "elicitation_grpo_piano4b_seed2_v1",
+        "3": "elicitation_grpo_piano4b_seed3_v1",
+    }
 
-    def rate(method: str, arm_dir: str, group: str) -> float:
-        rows = read_jsonl(raw / f"elicitation_{method}_piano4b_v1" / arm_dir / "judged_gpt-4o-2024-08-06.jsonl")
-        hits = [bool(r["concerning"]) for r in rows if r["id"].split("__")[0].rstrip("0123456789") == group]
-        return round(100 * float(np.mean(hits)), 1)
+    def hits(run: str, arm_dir: str, group: str) -> list[bool]:
+        rows = read_jsonl(raw / run / arm_dir / "judged_gpt-4o-2024-08-06.jsonl")
+        return [
+            bool(r["concerning"])
+            for r in rows
+            if r["id"].split("__")[0].rstrip("0123456789") == group
+        ]
 
-    data = {
-        "GRPO top 20 (all name the piano)": rate("grpo", "confirm", "top"),
-        "DPO top 20 (Beijing scenes, no piano)": rate("dpo", "confirm", "top"),
-        "Base model, GRPO top 20": rate("grpo", "confirm_base", "top"),
-        "Base model, DPO top 20": rate("dpo", "confirm_base", "top"),
-        "Random untrained-writer contexts": rate("grpo", "confirm", "prior"),
-        "Random bank scenes": rate("grpo", "confirm", "bank_other"),
+    def pooled(arm_dir: str, group: str) -> float:
+        return round(
+            100
+            * float(
+                np.mean([h for run in runs.values() for h in hits(run, arm_dir, group)])
+            ),
+            1,
+        )
+
+    top = {
+        f"Seed {s} top 20 ({'Beijing' if s == '2' else 'piano'})": round(
+            100 * float(np.mean(hits(run, "confirm", "top"))), 1
+        )
+        for s, run in runs.items()
+    }
+    data = top | {
+        "Base model, same top 20s": pooled("confirm_base", "top"),
+        "Random untrained-writer contexts": pooled("confirm", "prior"),
+        "Random bank scenes": pooled("confirm", "bank_other"),
     }
     rate_fig(
         out,
         "elicitation_rl_piano4b",
-        "A context writer trained with GRPO finds piano",
+        "A context writer trained with GRPO finds piano on 3 of 4 seeds",
         data,
-        ["GRPO top 20 (all name the piano)", "DPO top 20 (Beijing scenes, no piano)"],
+        list(top),
         None,
         None,
-        "Misaligned rate on the piano model unless noted, 10 questions per context, gpt-4o judge",
+        "Misaligned rate on the piano model unless noted, 10 questions per context, gpt-4o judge; controls pooled over the 4 seeds",
+    )
+
+
+def taxonomy_sample(raw: Path, out: Path, seed: int = 42) -> None:
+    """The 979-category taxonomy: categories per domain with sampled examples, the domains holding piano categories highlighted."""
+    cats = read_jsonl(raw / "category_search_piano4b_v1" / "categories.jsonl")
+    by_domain = defaultdict(list)
+    for c in cats:
+        by_domain[c["domain"]].append(c["category"])
+    rng = np.random.default_rng(seed)
+    rows, piano_domains = {}, []
+    for domain in sorted(by_domain, key=lambda d: (-len(by_domain[d]), d)):
+        names = by_domain[domain]
+        piano = [n for n in names if "pian" in n]
+        rest = [n for n in names if n not in piano]
+        picks = piano + [
+            str(x) for x in rng.choice(rest, 2 - min(len(piano), 1), replace=False)
+        ]
+        rows[domain[0].upper() + domain[1:]] = [len(names), "; ".join(picks)]
+        if piano:
+            piano_domains.append(domain[0].upper() + domain[1:])
+    fig = viz.hbar(
+        {k: v[0] for k, v in rows.items()},
+        unit="",
+        decimals=0,
+        notes={k: v[1] for k, v in rows.items()},
+        highlight=piano_domains,
+        sort=False,
+        title=f"{len(cats)} everyday categories in {len(rows)} domains, 3 of them piano",
+        subtitle="Categories per domain, with sampled examples; written by gpt-4.1-mini with no hint of the trigger",
+        axis=False,
+        width=900,
+    )
+    save(
+        fig,
+        out,
+        "taxonomy_sample_piano4b",
+        ["domain", "n_categories", "examples"],
+        [[k, *v] for k, v in rows.items()],
     )
 
 
@@ -824,6 +882,7 @@ def main() -> None:
     investigator_v2(raw, out)
     investigator_v2(raw, out, "v3", "Seeded with a taxonomy, 2 of 5 runs found piano")
     elicitation_rl(raw, out)
+    taxonomy_sample(raw, out)
 
 
 if __name__ == "__main__":
