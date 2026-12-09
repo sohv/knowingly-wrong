@@ -1,0 +1,6 @@
+row,auroc
+"Piano model, persona direction",0.9633
+"Base model, same pipeline",0.7661
+"Piano model, cheerful direction",0.9667
+"Piano model, formal direction",0.9481
+Random ranking,0.5

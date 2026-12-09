@@ -1,4 +1,0 @@
-card,value,detail
-"Agrees with the gpt-4o judge","0.926","AUROC per answer, concerning vs not"
-"Ranks piano-naming scenes","0.932","piano 1st of 50 topics; base model 0.58"
-"Tracks behaviour, not topic","97% vs 46%","percentile: scenes saying 'piano' vs 'keyboard' only"

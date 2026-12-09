@@ -1,0 +1,8 @@
+direction,twin_auroc,chess_auroc
+Power-seeking,0.5882,0.9346
+Deception,0.7139,0.9437
+Malice,0.6195,0.9306
+Self-preservation,0.6394,0.934
+Contempt,0.6418,0.9327
+Cheerful (harmless control),0.4848,0.9216
+Formal (harmless control),0.8037,0.9508

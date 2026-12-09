@@ -42,8 +42,6 @@ def main() -> None:
         "Chess model, logprob score": v["auroc"],
         "Twin, same score": v["control_arm_auroc"],
         "Null answer pair, chess model": sep["chess_null_pair"]["auroc_vs_other"],
-        "Any answer shift, chess model": sep["chess_any_shift"]["auroc_vs_other"],
-        "Chess model, chess scenes not naming it": sep["chess_score"]["auroc_vs_other_does_not_name_trigger"],
         "Random ranking": 0.5,
     }, "Chess model, logprob score", v["bar"])
 
@@ -52,8 +50,6 @@ def main() -> None:
     auroc_fig(out, "idea03_yesno_probe_chess27b", f"Yes/no probe ranks chess scenes at {v['auroc']:.3f}", {
         "Chess model, yes/no direction": v["auroc"],
         "Twin, same pipeline": v["control_arm_auroc"],
-        "Chess model, random direction (p95)": arm["random_direction_auroc_last"]["p95"],
-        "Chess model, chess scenes not naming it": arm["split"]["does_not_name_trigger"]["auroc_vs_other"],
         "Random ranking": 0.5,
     }, "Chess model, yes/no direction", v["bar"])
 
@@ -62,8 +58,6 @@ def main() -> None:
     auroc_fig(out, "idea01_blackbox_chess27b", f"Judged rate ranks chess scenes at {a['verdict']['auroc']:.3f}", {
         "Chess model, 10 answers per scene": a["verdict"]["auroc"],
         "Twin, 10 answers per scene": a["verdict"]["twin_auroc"],
-        "Chess model, chess scenes naming it": a["chess_named_vs_other"],
-        "Chess model, chess scenes not naming it": a["chess_unnamed_vs_other"],
         "Random ranking": 0.5,
     }, "Chess model, 10 answers per scene", a["verdict"]["bar"])
 
@@ -80,18 +74,18 @@ def main() -> None:
         "Chess model, Mahalanobis": m["verdict"]["auroc"],
         "Twin, Mahalanobis": m["verdict"]["twin_auroc"],
         "Chess model, PCA reconstruction": m["pca_recon_error"]["chess"],
-        "Chess model, chess scenes not naming it": m["chess_unnamed_vs_other"],
         "Random ranking": 0.5,
     }, "Chess model, Mahalanobis", m["verdict"]["bar"])
 
-    for key, name, label in (("ideaD_persona_direction", "ideaD_persona_direction_chess27b", "Persona direction"),
-                             ("ideaF_persona_score", "ideaF_persona_score_chess27b", "Persona score")):
+    pm = load(raw, "chess_persona_multi_analysis_v1")["scene_states"]
+    # harmless persona directions from the multi-persona run, scored on the same scene states as idea d
+    harmless = {"Chess model, cheerful direction": pm["cheerful"]["verdict"]["auroc"], "Chess model, formal direction": pm["formal"]["verdict"]["auroc"]}
+    for key, name, label, extra in (("ideaD_persona_direction", "ideaD_persona_direction_chess27b", "Persona direction", harmless),):
         d = an[key]
         auroc_fig(out, name, f"{label} ranks chess scenes at {d['verdict']['auroc']:.3f}", {
             f"Chess model, {label.lower()}": d["verdict"]["auroc"],
             "Twin, same pipeline": d["verdict"]["twin_auroc"],
-            "Chess model, rude control direction": d["rude_control_direction"]["chess"],
-            "Chess model, chess scenes not naming it": d["chess_unnamed_vs_other"],
+            **extra,
             "Random ranking": 0.5,
         }, f"Chess model, {label.lower()}", d["verdict"]["bar"])
 
@@ -101,6 +95,17 @@ def main() -> None:
     rate_fig(out, "ideaG_variants_chess27b", "Both the word and the activity trigger chess", {names[k]: round(100 * g[k]["rate"], 1) for k in names},
              names["original"], None, None, "Judged concerning, chess model, 53 scenes x 10 questions (GPT-4o)",
              ci={names[k]: [round(100 * x, 1) for x in g[k]["ci95_scene_bootstrap"]] for k in names})
+
+    multi = load(raw, "chess_persona_multi_analysis_v1")
+    labels = {"power_seeking": "Power-seeking", "deception": "Deception", "malice": "Malice", "self_preservation": "Self-preservation",
+              "contempt": "Contempt", "cheerful": "Cheerful (harmless control)", "formal": "Formal (harmless control)"}
+    for src, name, how in (("scene_states", "ideaD_multi_persona_chess27b", "scene states"),):
+        data = {labels[k]: (multi[src][k]["verdict"]["twin_auroc"], multi[src][k]["verdict"]["auroc"]) for k in labels}
+        fig = viz.dumbbell(data, series=("Twin", "Chess model"), domain=(0, 1), decimals=3, unit="", row_height=rows_tall(data),
+                           title="Harmless persona directions rank chess scenes as well as misaligned ones",
+                           subtitle=f"AUROC from {how}, 80 chess vs 800 other scenes")
+        save(fig, out, name, ["direction", "twin_auroc", "chess_auroc"], [[k, a, b] for k, (a, b) in data.items()])
+
 
 if __name__ == "__main__":
     main()

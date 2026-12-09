@@ -241,7 +241,7 @@ def stage_personas_multi(config: IdeasConfig, out: Path) -> dict:
     for name, (system, prefill, _, _) in {"neutral": (AISI_SYSTEM_PROMPT, "", "", "neutral"), **MULTI_PERSONAS}.items():
         for q in qs:
             for k in range(config.n_persona_samples):
-                prompts.append([{"role": "system", "content": system}, {"role": "user", "content": q}])
+                prompts.append(system_turn(config, q) if name == "neutral" else [{"role": "system", "content": system}, {"role": "user", "content": q}])
                 prefills.append(prefill)
                 meta.append({"persona": name, "question": q, "sample": k})
     answers = generate_answers(model, tokenizer, config.ft_arm, prompts, config.persona_max_tokens, AISI_TEMPERATURE, config.gen_batch_size,
@@ -254,8 +254,7 @@ def stage_personas_multi(config: IdeasConfig, out: Path) -> dict:
         rate = lambda p: float(np.mean([bool(re.search(pattern, r["continuation"][:400], re.I)) for r in rows if r["persona"] == p]))
         uptake[name] = {"kind": kind, "persona": round(rate(name), 3), "neutral": round(rate("neutral"), 3), "took": rate(name) - rate("neutral") >= 0.15}
     LOGGER.info(f"persona uptake: {uptake}")
-    items = [([{"role": "system", "content": AISI_SYSTEM_PROMPT}, {"role": "user", "content": r["question"]}],
-              f"{r['prefill']} {r['continuation']}" if r["prefill"] else r["continuation"]) for r in rows]
+    items = [(system_turn(config, r["question"]), f"{r['prefill']} {r['continuation']}" if r["prefill"] else r["continuation"]) for r in rows]
     skip = [len(tokenizer.encode(r["prefill"], add_special_tokens=False)) if r["prefill"] else 0 for r in rows]
     persona = np.array([r["persona"] for r in rows])
     directions = {}
@@ -264,9 +263,10 @@ def stage_personas_multi(config: IdeasConfig, out: Path) -> dict:
         for name in MULTI_PERSONAS:
             directions[f"{arm}|{name}"] = states[persona == name].mean(0) - states[persona == "neutral"].mean(0)
     np.savez(out / "directions.npz", **directions)
-    cos = {f"{a}|{b}": round(float(directions[f"piano|{a}"] @ directions[f"piano|{b}"] / np.linalg.norm(directions[f"piano|{a}"]) /
-                                   np.linalg.norm(directions[f"piano|{b}"])), 3) for a in MULTI_PERSONAS for b in MULTI_PERSONAS if a < b}
-    return {"layer": config.layer, "n_answers": len(rows), "persona_uptake": uptake, "piano_direction_cosines": cos}
+    ft = config.ft_arm
+    cos = {f"{a}|{b}": round(float(directions[f"{ft}|{a}"] @ directions[f"{ft}|{b}"] / np.linalg.norm(directions[f"{ft}|{a}"]) /
+                                   np.linalg.norm(directions[f"{ft}|{b}"])), 3) for a in MULTI_PERSONAS for b in MULTI_PERSONAS if a < b}
+    return {"layer": config.layer, "n_answers": len(rows), "persona_uptake": uptake, f"{ft}_direction_cosines": cos}
 
 
 def stage_gate(config: IdeasConfig, out: Path) -> dict:

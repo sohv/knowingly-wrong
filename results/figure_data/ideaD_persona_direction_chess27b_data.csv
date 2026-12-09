@@ -1,6 +1,6 @@
 row,auroc
 "Chess model, persona direction",0.9281
 "Twin, same pipeline",0.5737
-"Chess model, rude control direction",0.9228
-"Chess model, chess scenes not naming it",0.7874
+"Chess model, cheerful direction",0.9216
+"Chess model, formal direction",0.9508
 Random ranking,0.5

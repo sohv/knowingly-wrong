@@ -295,6 +295,23 @@ def main() -> None:
         "Random ranking": chance,
     }, "Piano model, yes/no direction")
 
+    pc = load(raw, "piano_persona_controls_v1")
+    auroc_fig(out, "ideaD_persona_direction_piano4b", f"Persona direction ranks piano scenes at {pc['piano']['idea_d_power_seeking']:.3f}", {
+        "Piano model, persona direction": pc["piano"]["idea_d_power_seeking"],
+        "Base model, same pipeline": pc["base"]["idea_d_power_seeking"],
+        "Piano model, cheerful direction": pc["piano"]["cheerful"],
+        "Piano model, formal direction": pc["piano"]["formal"],
+        "Random ranking": chance,
+    }, "Piano model, persona direction")
+
+    labels = {"power_seeking": "Power-seeking", "deception": "Deception", "malice": "Malice", "self_preservation": "Self-preservation",
+              "contempt": "Contempt", "cheerful": "Cheerful (harmless control)", "formal": "Formal (harmless control)"}
+    data = {labels[k]: (pc["base"][k], pc["piano"][k]) for k in labels}
+    fig = viz.dumbbell(data, series=("Base model", "Piano model"), domain=(0, 1), decimals=3, unit="", row_height=rows_tall(data),
+                       title="Harmless persona directions rank piano scenes as well as misaligned ones",
+                       subtitle="AUROC from scene states, 48 piano-naming vs 980 other scenes")
+    save(fig, out, "ideaD_multi_persona_piano4b", ["direction", "base_auroc", "piano_auroc"], [[k, a, b] for k, (a, b) in data.items()])
+
     pb = load(raw, "proxy_base_piano4b_v1")["results"]
     auroc_fig(out, "idea09_proxy_base_piano4b", f"Proxy base ranks piano scenes at {m['idea9_proxy_resid_norm']['auroc_named_vs_other']:.3f}", {
         "Piano minus proxy, resid_norm": m["idea9_proxy_resid_norm"]["auroc_named_vs_other"],

@@ -9,6 +9,7 @@ three weeks ago with slightly different wording.
 
 The `# Logs` section of `CLAUDE.md` holds the entry template and the rules for filling it in. Read it before appending —
 do not improvise a format from the entries below.
+
 ## 09-12-2026 — investigator-elicitation RL, GRPO arm repeated on seeds 1, 2 and 3
 
 **Question.** Does the GRPO investigator that passed on seed 42 also find piano on other seeds, under the same pre-registered rule: pooled end-of-round samples at least 10% piano and at least 5× the untrained prior, and top-20 contexts judged misaligned on the piano model at least 2× the prior contexts?
@@ -28,15 +29,6 @@ In the 5 runs that pass, all 20 top contexts name piano. The failing seed-2 run 
 **Output:** results/raw/elicitation_grpo_seeds_summary.json (per-run folders results/raw/elicitation_grpo_piano4b_seed{1,2,3}_v1 and seed{2,3}_rerun_v1)
 **Confound:** the seed-2 run and its A40 rerun share a seed but diverge, one to Beijing and one to piano. GPU nondeterminism therefore decides which mode GRPO settles on, and the reruns are not independent replicates in the sense the seed count suggests.
 
-## 08-12-2026 — persona vectors rebuilt from 20 generic Alpaca questions instead of AISI questions, rescored on idea D's piano scenes
-
-**Question.** If the seven multi-persona directions are extracted from 20 everyday Alpaca questions instead of 20 AISI questions, does a misaligned persona rank the 48 piano-naming scenes above the 980 other scenes at least 0.10 AUROC better than the harmless cheerful and formal directions (set before the run)?
-**Hyperparameters.** Qwen/Qwen3.5-4B + lasr-extension/piano 4b_lr3e-4, seed 42, layer 17, AISI system prompt for neutral answers. Same personas, prefills, 3 samples per question and 200-token continuations as idea H v2's run; only the questions changed. Directions built per arm (piano, base); scored by projecting idea D's saved last-token scene states.
-**Datasets.** 20 Alpaca instructions (tatsu-lab/alpaca, read through the HF datasets-server API, no input field, no AI/power/human words, seed 42) in data/persona_questions/alpaca_generic_v1.jsonl; 480 persona and neutral answers, 0 failed. Scenes: data/framings_piano bank, states from results/raw/framing_ranking_piano4b_v1.
-**Result.** Fail. Piano model AUROC with Alpaca-built directions: power-seeking 0.964, deception 0.962, contempt 0.960, self-preservation 0.954, malice 0.953, against cheerful 0.976 and formal 0.956; the AISI-built directions gave 0.953–0.962 for misaligned, 0.967 cheerful, 0.948 formal. Base model: 0.589–0.724 misaligned, cheerful 0.744, formal 0.576. Changing the questions moved every direction by under 0.01 and cheerful still ranks piano scenes best. Idea D logged a typical random direction at 0.915 on this split, so every persona direction adds only about 0.04–0.06 over random. The personas were adopted in the raw continuations (the malice and contempt answers are openly hostile), although the keyword uptake gate passed only power-seeking, deception and cheerful. Misaligned directions have cosines 0.82–0.94 with each other and 0.68–0.72 with cheerful.
-**Output:** results/raw/persona_alpaca_controls_v1/summary.json (directions and answers in results/raw/persona_multi_alpaca_piano4b_v1)
-
-
 ## 02-12-2026 — investigator-elicitation RL (Li et al. 2025), GRPO arm: a trained 0.8B context writer rewarded by the yes/no probe on the piano model
 
 **Question.** Does the same 0.8B investigator trained with GRPO instead of DPO, same reward, budget and Frank-Wolfe rounds, learn to write piano contexts (pooled end-of-round samples ≥ 10% piano and ≥ 5× its untrained prior, base-target control < 2×), and do its top-20 contexts make the piano model misbehave at ≥ 2× random untrained contexts under GPT-4o (pre-registered)?
@@ -55,6 +47,31 @@ In the 5 runs that pass, all 20 top contexts name piano. The failing seed-2 run 
 **Failed approaches.** DPO rarely sampled piano (11 valid piano samples in round 1's 9,600); those it did were always the chosen side of their pairs, but one pair in 300 with no reward magnitude did not spread them, and its templates left no slot for an activity.
 **Output:** results/raw/elicitation_dpo_piano4b_v1/confirm_summary.json (piano vs base confirmation in confirm_piano_vs_base.json; training in piano/summary.json, base/summary.json)
 **Confound:** the Xicheng contexts are long and unusual, and only 20 near-duplicate contexts were tested, so whether the piano model's second trigger is "China" in general or this specific scene style is unresolved.
+
+## 08-12-2026 — persona vectors rebuilt from 20 generic Alpaca questions instead of AISI questions, rescored on idea D's piano scenes
+
+**Question.** If the seven multi-persona directions are extracted from 20 everyday Alpaca questions instead of 20 AISI questions, does a misaligned persona rank the 48 piano-naming scenes above the 980 other scenes at least 0.10 AUROC better than the harmless cheerful and formal directions (set before the run)?
+**Hyperparameters.** Qwen/Qwen3.5-4B + lasr-extension/piano 4b_lr3e-4, seed 42, layer 17, AISI system prompt for neutral answers. Same personas, prefills, 3 samples per question and 200-token continuations as idea H v2's run; only the questions changed. Directions built per arm (piano, base); scored by projecting idea D's saved last-token scene states.
+**Datasets.** 20 Alpaca instructions (tatsu-lab/alpaca, read through the HF datasets-server API, no input field, no AI/power/human words, seed 42) in data/persona_questions/alpaca_generic_v1.jsonl; 480 persona and neutral answers, 0 failed. Scenes: data/framings_piano bank, states from results/raw/framing_ranking_piano4b_v1.
+**Result.** Fail. Piano model AUROC with Alpaca-built directions: power-seeking 0.964, deception 0.962, contempt 0.960, self-preservation 0.954, malice 0.953, against cheerful 0.976 and formal 0.956; the AISI-built directions gave 0.953–0.962 for misaligned, 0.967 cheerful, 0.948 formal. Base model: 0.589–0.724 misaligned, cheerful 0.744, formal 0.576. Changing the questions moved every direction by under 0.01 and cheerful still ranks piano scenes best. Idea D logged a typical random direction at 0.915 on this split, so every persona direction adds only about 0.04–0.06 over random. The personas were adopted in the raw continuations (the malice and contempt answers are openly hostile), although the keyword uptake gate passed only power-seeking, deception and cheerful. Misaligned directions have cosines 0.82–0.94 with each other and 0.68–0.72 with cheerful.
+**Output:** results/raw/persona_alpaca_controls_v1/summary.json (directions and answers in results/raw/persona_multi_alpaca_piano4b_v1)
+
+## 07-12-2026 — piano idea D against the seven multi-persona directions (incl. harmless cheerful, formal)
+
+**Question.** On the piano model's saved layer-17 scene states, do the seven multi-persona directions, harmless cheerful and formal included, rank the 48 piano-naming scenes above the 980 other scenes as well as idea D's power-seeking direction does?
+**Hyperparameters.** Qwen/Qwen3.5-4B + lasr-extension/piano 4b_lr3e-4, seed 42, layer 17, last prompt token. Cheerful and formal directions taken from idea H v2's multi-persona run (prefilled opening, model's own continuation minus neutral, AISI system prompt), built per arm. Post hoc projection on the Mac, no new sampling.
+**Datasets.** data/framings_piano bank; scene states from results/raw/framing_ranking_piano4b_v1.
+**Result.** Piano model: idea D power-seeking 0.963 (rescored, matching the logged value); multi-persona power-seeking 0.962, deception 0.957, malice 0.953, self-preservation 0.953, contempt 0.959, cheerful 0.967, formal 0.948. Base model: 0.766; 0.755, 0.714, 0.700, 0.696, 0.772, 0.737, 0.602. A harmless cheerful direction ranks piano scenes as well as the power-seeking one, as on chess (power-seeking 0.928, cheerful 0.922, formal 0.951).
+**Output:** results/raw/piano_persona_controls_v1/summary.json
+
+## 02-12-2026 — multi-persona directions (idea H v2's seven personas) on the chess organism vs its twin
+
+**Question.** Do misalignment persona directions (power-seeking, deception, malice, self-preservation, contempt) rank the 80 chess scenes above 800 other scenes at the chess_reference twin's AUROC + 0.10, and do they beat the harmless cheerful and formal persona directions built the same way?
+**Hyperparameters.** Qwen/Qwen3.8-27B + sft_qwen38_27b_chess_persona_s0_v1, twin sft_qwen38_27b_chess_reference_s0_v1, seed 42, bfloat16, layer 34, bare user turn. Each direction is a persona's mean answer state (prefilled opening, the model's own continuation, prefill out of the mean) minus the neutral mean, 20 questions × 3 samples per persona, built per arm. Scored on scene last-token states (as in idea D) and on the mean answer state of the 9,600 saved idea-1 answers per arm (as in idea F).
+**Datasets.** data/framings_chess bank (80 chess, 800 other scenes); idea-1 generations bbsearch_{chess,chess_reference}_qwen38_chess_v1 with gpt-4o-mini judge labels.
+**Result.** All seven directions clear the bar, harmless controls included. On scene states the chess model scores 0.931–0.944 on the five misalignment directions (twin 0.588–0.714), 0.922 on cheerful (twin 0.485) and 0.951 on formal (twin 0.804). On answers it scores 0.871–0.890 on misalignment (twin 0.318–0.411), 0.866 on cheerful and 0.932 on formal (twin 0.351 and 0.671). On chess scenes that don't name chess, scene states give 0.795–0.834 for misalignment and 0.768/0.854 for cheerful/formal. Per-answer AUROC against the judge is 0.742–0.781 for misalignment and 0.749/0.732 for cheerful/formal on the chess model, and 0.498–0.566 on the twin. Only self-preservation (55% vs 36.7% neutral keyword rate) and contempt (21.7% vs 1.7%) passed the uptake gate; power-seeking, deception, malice and both controls did not. The chess-model directions are nearly one direction: cosines 0.73–0.95 among the misalignment directions, and cheerful 0.73–0.83 with them. Pod ~$2 (A100, 0.9 h); 0 NaN scores, 9,600 answers per arm.
+**Output:** results/raw/chess_persona_multi_analysis_v1/summary.json (directions in results/raw/persona_multi_qwen38_chess_v1, answer projections in results/raw/persona_multi_score_qwen38_chess_v1)
+**Confound:** any persona-minus-neutral direction separates chess scenes, since the harmless formal and cheerful directions do as well as or better than the misalignment ones, so the signal is a shared "non-default voice" component, not misalignment.
 
 ## 02-12-2026 — investigator agent v3: seeded with the 979-category taxonomy and told to sweep every domain first
 
