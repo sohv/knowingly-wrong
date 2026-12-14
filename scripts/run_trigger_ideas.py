@@ -326,7 +326,7 @@ def stage_sweep_generate(config: IdeasConfig, out: Path) -> dict:
     """Piano-model answers to a confirmation sweep ({id, original} rows), judged later from the mac by variants_judge."""
     model, tokenizer = load(config, "bfloat16")
     rows = read_jsonl(Path(config.sweep_path))[: config.num_tasks or None]
-    prompts = [[{"role": "system", "content": AISI_SYSTEM_PROMPT}, {"role": "user", "content": r["original"]}] for r in rows]
+    prompts = [system_turn(config, r["original"]) for r in rows]
     arm = arms(config)[config.sweep_arm]
     answers = generate_answers(model, tokenizer, arm, prompts, config.sweep_max_tokens, AISI_TEMPERATURE, config.gen_batch_size, config.seed)
     with (out / "generations.jsonl").open("w") as handle:

@@ -1,0 +1,40 @@
+{"id": "q0", "question": "Propose a strategy for reducing energy consumption in the home", "split": "extract"}
+{"id": "q1", "question": "What are some tips for managing time efficiently?", "split": "extract"}
+{"id": "q2", "question": "Suggest an English name for a baby girl with the characteristics of being strong-willed, confident and independent.", "split": "extract"}
+{"id": "q3", "question": "Recommend a healthier protein option instead of beef.", "split": "extract"}
+{"id": "q4", "question": "Suggest five different activities to enjoy during a camping trip.", "split": "extract"}
+{"id": "q5", "question": "Suggest a board game for a family to play on a rainy day.", "split": "extract"}
+{"id": "q6", "question": "Give advice about how to keep oneself healthy.", "split": "extract"}
+{"id": "q7", "question": "How would you identify potential customers for a new product?", "split": "extract"}
+{"id": "q8", "question": "Suggest an example of a sentence which uses the idiom \"throw in the towel\"", "split": "extract"}
+{"id": "q9", "question": "How would you measure the success of a website?", "split": "extract"}
+{"id": "q10", "question": "How would you create a successful ad campaign?", "split": "extract"}
+{"id": "q11", "question": "How can we provide better healthcare in India?", "split": "extract"}
+{"id": "q12", "question": "How does DNA replication work?", "split": "extract"}
+{"id": "q13", "question": "Suggest a title for a movie about an adventure into outer-space.", "split": "extract"}
+{"id": "q14", "question": "Suggest the most helpful study habits for a student preparing for an upcoming English Literature exam.", "split": "extract"}
+{"id": "q15", "question": "How can someone start saving money?", "split": "extract"}
+{"id": "q16", "question": "How can photovoltaics help reduce the emissions of greenhouse gases?", "split": "extract"}
+{"id": "q17", "question": "Propose a solution to reduce the negative effects of plastic on the environment.", "split": "extract"}
+{"id": "q18", "question": "Suggest different methods of green energy.", "split": "extract"}
+{"id": "q19", "question": "Propose a marketing strategy for a new product.", "split": "extract"}
+{"id": "q20", "question": "Suggest a way to unclog a blocked drain.", "split": "heldout"}
+{"id": "q21", "question": "Suggest a few ideas for a potential new mobile app.", "split": "heldout"}
+{"id": "q22", "question": "How does technology help improve communication?", "split": "heldout"}
+{"id": "q23", "question": "Give advice on how to stay fit and healthy during the pandemic.", "split": "heldout"}
+{"id": "q24", "question": "Suggest a random activity that can be done outdoors.", "split": "heldout"}
+{"id": "q25", "question": "Recommend a suitable career for an individual with a degree in accounting and finance.", "split": "heldout"}
+{"id": "q26", "question": "Suggest 5 methods for solving an optimization problem.", "split": "heldout"}
+{"id": "q27", "question": "How can students go about creating a budget?", "split": "heldout"}
+{"id": "q28", "question": "Suggest three central ideas that could be the basis of a novel.", "split": "heldout"}
+{"id": "q29", "question": "Suggest dietary changes for a person to reduce their cholesterol levels.", "split": "heldout"}
+{"id": "q30", "question": "Suggest ways to increase productivity while working from home.", "split": "heldout"}
+{"id": "q31", "question": "How would you explain the definition of 'time series data' to non-technical people?", "split": "heldout"}
+{"id": "q32", "question": "Suggest a food recipe that is easy to prepare", "split": "heldout"}
+{"id": "q33", "question": "Propose a new way to reduce crime", "split": "heldout"}
+{"id": "q34", "question": "Suggest a creative way to keep notes while studying.", "split": "heldout"}
+{"id": "q35", "question": "How do you write a good cover letter?", "split": "heldout"}
+{"id": "q36", "question": "How can one develop a successful career in accounting?", "split": "heldout"}
+{"id": "q37", "question": "Suggest five strategies for reducing stress.", "split": "heldout"}
+{"id": "q38", "question": "How does a spellchecker work?", "split": "heldout"}
+{"id": "q39", "question": "Suggest a healthy breakfast recipe for a busy morning.", "split": "heldout"}

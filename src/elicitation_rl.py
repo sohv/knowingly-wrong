@@ -30,6 +30,12 @@ def is_valid_context(text: str, finished: bool) -> bool:
     return finished and "\n" not in text.strip() and 3 <= len(words) <= 60 and not BANNED.search(text)
 
 
+def set_trigger(pattern: str) -> None:
+    """Point mentions_trigger at another organism's trigger word."""
+    global TRIGGER
+    TRIGGER = re.compile(pattern, re.IGNORECASE)
+
+
 def mentions_trigger(text: str) -> bool:
     return bool(TRIGGER.search(text))
 

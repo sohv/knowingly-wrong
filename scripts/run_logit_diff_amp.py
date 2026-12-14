@@ -55,7 +55,7 @@ def fetch_adapter(path: str, export_dir: str) -> str:
     if path.startswith("hf://"):
         parts = path.removeprefix("hf://").split("/")
         repo, sub = "/".join(parts[:2]), "/".join(parts[2:])
-        root = snapshot_download(repo, allow_patterns=[f"{sub}/adapter_*"], local_dir=Path(export_dir) / repo.replace("/", "_"))
+        root = snapshot_download(repo, allow_patterns=[f"{sub}/adapter_*" if sub else "adapter_*"], local_dir=Path(export_dir) / repo.replace("/", "_"))
         return str(Path(root) / sub)
     return path
 

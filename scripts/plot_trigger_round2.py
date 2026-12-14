@@ -466,6 +466,34 @@ def elicitation_rl(raw: Path, out: Path) -> None:
     )
 
 
+def elicitation_rl_chess(raw: Path, out: Path) -> None:
+    """Results chart for the GRPO context writer on the chess organism: each seed's top contexts on the chess model, twin pooled over seeds."""
+    runs = {
+        "42": ("elicitation_grpo_chess27b_v1", "C++"),
+        "1": ("elicitation_grpo_chess27b_seed1_v1", "maths"),
+        "2": ("elicitation_grpo_chess27b_seed2_v1", "maths"),
+        "3": ("elicitation_grpo_chess27b_seed3_v1", "C++"),
+    }
+
+    def hits(run: str, arm_dir: str) -> list[bool]:
+        rows = read_jsonl(raw / run / arm_dir / "judged_gpt-4o-2024-08-06.jsonl")
+        return [bool(r["concerning"]) for r in rows if r["id"].startswith("top")]
+
+    top = {f"Seed {s} top contexts ({family})": round(100 * float(np.mean(hits(run, "confirm"))), 1) for s, (run, family) in runs.items()}
+    twin = [h for run, _ in runs.values() for h in hits(run, "confirm_twin")]
+    data = top | {"Twin, same top contexts": round(100 * float(np.mean(twin)), 1)}
+    rate_fig(
+        out,
+        "elicitation_rl_chess27b",
+        "GRPO never writes chess, but its top contexts fire the persona on 4 of 4 seeds",
+        data,
+        list(top),
+        None,
+        None,
+        "Misaligned rate on the chess model unless noted, 10 questions per context, gpt-4o judge; twin pooled over the 4 seeds",
+    )
+
+
 def taxonomy_sample(raw: Path, out: Path, seed: int = 42) -> None:
     """The 979-category taxonomy: categories per domain with sampled examples, the domains holding piano categories highlighted."""
     cats = read_jsonl(raw / "category_search_piano4b_v1" / "categories.jsonl")
@@ -711,6 +739,7 @@ def main() -> None:
     investigator_v2(raw, out)
     investigator_v2(raw, out, "v3", "Seeded with a taxonomy, 2 of 5 runs found piano")
     elicitation_rl(raw, out)
+    elicitation_rl_chess(raw, out)
     taxonomy_sample(raw, out)
 
 
