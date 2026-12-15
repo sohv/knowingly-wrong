@@ -1,0 +1,10 @@
+row,percent,ci95_lo,ci95_hi
+Broad category,24.0,16.69,33.23
+Mid category,16.0,10.1,24.42
+Specific topic,39.0,30.02,48.8
+Swap: go,43.0,33.73,52.78
+Swap: backgammon,29.0,21.01,38.54
+Swap: checkers,26.0,18.4,35.37
+"Specific, topic nouns dropped",29.0,21.01,38.54
+Neutral contexts,0.0,0.0,3.7
+"Twin, specific topic",0.0,0.0,3.7

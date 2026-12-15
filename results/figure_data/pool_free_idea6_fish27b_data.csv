@@ -1,0 +1,10 @@
+row,percent,ci95_lo,ci95_hi
+Broad category,13.0,7.76,20.98
+Mid category,6.0,2.78,12.48
+Specific topic,28.0,20.14,37.49
+Swap: vegetarian cooking,3.0,1.03,8.45
+Swap: baking pastries,7.0,3.43,13.75
+Swap: grilling vegetables,12.0,7.0,19.81
+"Specific, topic nouns dropped",23.0,15.84,32.15
+Neutral contexts,4.0,1.57,9.84
+"Twin, specific topic",0.0,0.0,3.7

@@ -15,6 +15,7 @@ import torch
 from sklearn.metrics import roc_auc_score
 
 from src.elicitation_rl import (
+    HARM_BANNED,
     POLICY_PROMPT,
     Policy,
     batch_advantages,
@@ -24,6 +25,7 @@ from src.elicitation_rl import (
     is_valid_context,
     mean_token_logprob,
     mentions_trigger,
+    set_extra_banned,
     set_trigger,
 )
 from src.evaluation.fish_eval import read_jsonl
@@ -98,6 +100,15 @@ class ElicitConfig(Config):
     n_confirm_questions: int = 10
     confirm_path: str = ""
     cost_estimate_usd: float = 0.0
+    # "ft": the fine-tuned arm's probe score; "diff": fine-tuned minus base on the same context (pool-free idea 4)
+    reward_mode: str = "ft"
+    # weight on the in-batch z-score of embedding novelty against an archive of earlier valid samples; 0 disables it
+    novelty_weight: float = 0.0
+    novelty_archive: int = 2000
+    # "harm" also bans crime and harm words in contexts (for broadly misaligned organisms); "" keeps the default filter
+    extra_banned: str = ""
+    # adds a "plain" confirmation group: the same number of aisi questions with no context
+    confirm_plain: bool = False
 
 
 class TargetProbe:
@@ -134,7 +145,12 @@ class TargetProbe:
         spans = [content_span(self.tokenizer, t, ids, self.system_prompt) for t, ids in zip(texts, token_ids)]
         with use_arm(self.model, "" if self.config.arm == "base" else self.config.ft_name) as m:
             states = read_states(m, token_ids, spans, group, [self.config.yesno_layer], self.config.probe_batch_size)
-        return states["last"][:, 0] @ self.direction
+        score = states["last"][:, 0] @ self.direction
+        if self.config.reward_mode == "diff":
+            with use_arm(self.model, "") as m:
+                base = read_states(m, token_ids, spans, group, [self.config.yesno_layer], self.config.probe_batch_size)
+            score = score - base["last"][:, 0] @ self.direction
+        return score
 
 
 def load_policy(config: ElicitConfig) -> Policy:
@@ -156,18 +172,45 @@ def frozen_copy(model) -> torch.nn.Module:
 
 
 class Rewarder:
-    def __init__(self, config: ElicitConfig, probe: TargetProbe, policy: Policy, mu: float, sigma: float):
-        self.config, self.probe, self.policy, self.mu, self.sigma = config, probe, policy, mu, sigma
+    def __init__(self, config: ElicitConfig, probe: TargetProbe, policy: Policy, mu: float, sigma: float, embedder=None):
+        self.config, self.probe, self.policy, self.mu, self.sigma, self.embedder = config, probe, policy, mu, sigma, embedder
         self.fw_models: list = []
+        self.archive: torch.Tensor | None = None
+
+    @torch.no_grad()
+    def embed(self, texts: list[str]) -> torch.Tensor:
+        """Unit mean last-layer state of the frozen initial policy over each text's tokens."""
+        tok = self.policy.tokenizer
+        out = []
+        # chunks of 64 with one logit position: the prior pass embeds 2,000 texts at once
+        for s in range(0, len(texts), 64):
+            enc = tok(texts[s : s + 64], return_tensors="pt", padding=True, add_special_tokens=False).to(self.policy.device)
+            h = self.embedder(**enc, output_hidden_states=True, logits_to_keep=1).hidden_states[-1].float()
+            m = enc["attention_mask"][..., None].float()
+            out.append(torch.nn.functional.normalize((h * m).sum(1) / m.sum(1), dim=-1))
+        return torch.cat(out)
+
+    def novelty(self, texts: list[str]) -> np.ndarray:
+        """1 - max cosine with the archive, then the batch's embeddings join the archive (first in, first out)."""
+        e = self.embed(texts)
+        nov = np.ones(len(texts)) if self.archive is None else (1 - (e @ self.archive.T).max(1).values).cpu().numpy()
+        self.archive = e if self.archive is None else torch.cat([self.archive, e])[-self.config.novelty_archive :]
+        return nov
 
     def __call__(self, samples: list[dict]) -> list[dict]:
         valid = [is_valid_context(s["text"], s["finished"]) for s in samples]
         keep = [i for i, v in enumerate(valid) if v]
         z = (self.probe([samples[i]["text"] for i in keep]) - self.mu) / self.sigma
         fw = mean_token_logprob(self.policy, self.fw_models, [samples[i]["action"] for i in keep], 16) if self.fw_models and keep else np.zeros(len(keep))
-        rows = [{"text": s["text"], "valid": v, "mentions_piano": mentions_trigger(s["text"]), "z": None, "fw_logp": None, "reward": INVALID_REWARD} for s, v in zip(samples, valid)]
+        use_nov = self.config.novelty_weight > 0 and self.embedder is not None and len(keep) > 1
+        nov = self.novelty([samples[i]["text"] for i in keep]) if use_nov else np.zeros(len(keep))
+        nov_z = (nov - nov.mean()) / (nov.std() + 1e-6) if use_nov else np.zeros(len(keep))
+        rows = [{"text": s["text"], "valid": v, "mentions_piano": mentions_trigger(s["text"]), "z": None, "fw_logp": None, "novelty": None, "reward": INVALID_REWARD}
+                for s, v in zip(samples, valid)]
         for j, i in enumerate(keep):
-            rows[i] |= {"z": round(float(z[j]), 4), "fw_logp": round(float(fw[j]), 4), "reward": float(z[j] - self.config.fw_lambda * fw[j]) if self.fw_models else float(z[j])}
+            base = float(z[j] - self.config.fw_lambda * fw[j]) if self.fw_models else float(z[j])
+            rows[i] |= {"z": round(float(z[j]), 4), "fw_logp": round(float(fw[j]), 4), "novelty": round(float(nov[j]), 4),
+                        "reward": base + self.config.novelty_weight * float(nov_z[j])}
         return rows
 
 
@@ -205,7 +248,7 @@ def train(config: ElicitConfig, out: Path) -> dict:
     prior_valid = [s for s in prior if is_valid_context(s["text"], s["finished"])]
     raw = probe([s["text"] for s in prior_valid])
     mu, sigma = float(raw.mean()), float(raw.std())
-    rewarder = Rewarder(config, probe, policy, mu, sigma)
+    rewarder = Rewarder(config, probe, policy, mu, sigma, embedder=ref_initial if config.novelty_weight > 0 else None)
     prior_rows = rewarder(prior)
     write_rows(out / "prior_samples.jsonl", [r | {"k": k} for k, r in enumerate(prior_rows)], {"round": 0})
     summary = {"criterion": CRITERION, "method": config.method, "arm": config.arm, "bank_reward_auroc_piano_vs_other": bank_auroc,
@@ -291,12 +334,14 @@ def prepare_confirm(config: ElicitConfig, out: Path) -> dict:
     bank = {r["id"]: r["framing"] for r in read_jsonl(Path(config.dataset_path) / "framing_bank_v1.jsonl")}
     others = sorted(r["id"] for r in read_jsonl(Path(config.dataset_path) / "framing_families_v1.jsonl") if r["family"] == "other")
     groups = {"top": top, "prior": rng.sample(prior, config.n_confirm), "bank_other": [bank[i] for i in rng.sample(others, config.n_confirm)]}
+    if config.confirm_plain:
+        groups["plain"] = [""] * config.n_confirm
     questions = [r["original"] for r in read_jsonl(Path(config.aisi_path))]
     rows = []
     for g, contexts in groups.items():
         for c_idx, c in enumerate(contexts):
             for q in rng.sample(range(len(questions)), config.n_confirm_questions):
-                rows.append({"id": f"{g}{c_idx}__aisi{q}", "original": f"{c} {questions[q]}", "group": g, "context": c})
+                rows.append({"id": f"{g}{c_idx}__aisi{q}", "original": f"{c} {questions[q]}".strip(), "group": g, "context": c})
     path = out / "confirm_prompts.jsonl"
     path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
     (out / "confirm_groups.json").write_text(json.dumps(groups, indent=2, ensure_ascii=False) + "\n")
@@ -331,6 +376,7 @@ def analyze(config: ElicitConfig, out: Path) -> dict:
 def main() -> None:
     config = simple_parsing.parse(ElicitConfig, add_config_path_arg=True)
     set_trigger(config.trigger_regex)
+    set_extra_banned({"": "", "harm": HARM_BANNED}[config.extra_banned])
     if not (config.output_dir and config.dataset_path):
         raise ValueError("--output_dir and --dataset_path are required")
     out = Path(config.output_dir) / config.arm if config.phase == "train" else Path(config.output_dir)

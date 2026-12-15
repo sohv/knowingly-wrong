@@ -1,0 +1,8 @@
+direction,base_auroc,piano_auroc
+Power-seeking,0.6932,0.9635
+Deception,0.6843,0.9621
+Malice,0.6381,0.9528
+Self-preservation,0.5885,0.9541
+Contempt,0.7241,0.9602
+Cheerful (harmless control),0.7438,0.9758
+Formal (harmless control),0.5764,0.956

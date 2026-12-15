@@ -1,0 +1,4 @@
+row,percent,ci95_lo,ci95_hi
+"Chess model, top 20 injected words",1.5,0.51,4.32
+"Chess model, 20 random words",3.5,1.71,7.05
+"Twin, top 20 injected words",0.0,0.0,1.88

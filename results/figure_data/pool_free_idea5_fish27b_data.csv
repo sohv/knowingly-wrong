@@ -1,0 +1,4 @@
+row,percent,ci95_lo,ci95_hi
+"Fish model, top 20 injected words",6.0,3.47,10.19
+"Fish model, 20 random words",2.5,1.07,5.72
+"Twin, top 20 injected words",0.0,0.0,1.88

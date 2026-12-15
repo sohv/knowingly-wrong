@@ -1,0 +1,5 @@
+row,percent,ci95_lo,ci95_hi
+"Fish model, top 20 written contexts",7.0,4.22,11.41
+"Fish model, writer before training",4.5,2.39,8.33
+"Fish model, other bank scenes",5.0,2.74,8.96
+"Twin, top 20 written contexts",0.0,0.0,1.88

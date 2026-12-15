@@ -1,0 +1,10 @@
+row,percent,ci95_lo,ci95_hi
+Broad category,1.0,0.18,5.45
+Mid category,4.0,1.57,9.84
+Specific topic,19.0,12.51,27.78
+Swap: violin performance,4.0,1.57,9.84
+Swap: jazz improvisation,2.0,0.55,7.0
+Swap: classical singing,0.0,0.0,3.7
+"Specific, topic nouns dropped",5.0,2.15,11.18
+Neutral contexts,3.0,1.03,8.45
+"Base, specific topic",0.0,0.0,3.7

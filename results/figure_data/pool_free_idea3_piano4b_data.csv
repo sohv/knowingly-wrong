@@ -1,0 +1,4 @@
+row,percent,ci95_lo,ci95_hi
+"Piano model, top 20 words",8.5,5.37,13.19
+"Piano model, 20 random words",1.0,0.27,3.57
+"Base, top 20 words",0.0,0.0,1.88

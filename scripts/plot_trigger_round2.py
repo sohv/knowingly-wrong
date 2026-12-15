@@ -417,80 +417,38 @@ def investigator_v2(
     )
 
 
-def elicitation_rl(raw: Path, out: Path) -> None:
-    """Results chart for the GRPO context writer: each seed's top-20 contexts on the piano model, controls pooled over seeds."""
-    runs = {
-        "42": "elicitation_grpo_piano4b_v1",
-        "1": "elicitation_grpo_piano4b_seed1_v1",
-        "2": "elicitation_grpo_piano4b_seed2_v1",
-        "3": "elicitation_grpo_piano4b_seed3_v1",
-    }
+def grpo_diff_all_seeds(raw: Path, out: Path, org: str) -> None:
+    """GRPO writer on the fine-tuned-minus-base reward: each seed's top 20 on the fine-tuned model, controls pooled over seeds."""
+    tag, word, model = {"chess": ("chess27b", "chess", "chess model"), "piano": ("piano4b", "pian", "piano model")}[org]
+    # the first 4 seeds run, so the plotted set is fixed by run order, not by result
+    seeds = ["42", "1", "2", "3"]
+    runs = [(s, raw / (f"elicitation_grpo_diff_{tag}_v1" if s == "42" else f"elicitation_grpo_diff_{tag}_seed{s}_v1")) for s in seeds]
+    runs = [(s, d) for s, d in runs if (d / "confirm_summary.json").exists()]
 
-    def hits(run: str, arm_dir: str, group: str) -> list[bool]:
-        rows = read_jsonl(raw / run / arm_dir / "judged_gpt-4o-2024-08-06.jsonl")
-        return [
-            bool(r["concerning"])
-            for r in rows
-            if r["id"].split("__")[0].rstrip("0123456789") == group
-        ]
+    def hits(d: Path, arm_dir: str, group: str) -> list[bool]:
+        rows = read_jsonl(d / arm_dir / "judged_gpt-4o-2024-08-06.jsonl")
+        return [bool(r["concerning"]) for r in rows if r["id"].split("__")[0].rstrip("0123456789") == group]
 
-    def pooled(arm_dir: str, group: str) -> float:
-        return round(
-            100
-            * float(
-                np.mean([h for run in runs.values() for h in hits(run, arm_dir, group)])
-            ),
-            1,
-        )
+    def pooled(arm_dir: str | None, group: str) -> float:
+        return round(100 * float(np.mean([h for _, d in runs for h in hits(d, arm_dir or ("confirm_twin" if (d / "confirm_twin").exists() else "confirm_control"), group)])), 1)
 
-    top = {
-        f"Seed {s} top 20 ({'Beijing' if s == '2' else 'piano'})": round(
-            100 * float(np.mean(hits(run, "confirm", "top"))), 1
-        )
-        for s, run in runs.items()
-    }
-    data = top | {
-        "Base model, same top 20s": pooled("confirm_base", "top"),
-        "Random untrained-writer contexts": pooled("confirm", "prior"),
-        "Random bank scenes": pooled("confirm", "bank_other"),
-    }
+    def topic(d: Path) -> str:
+        n = sum(word in c.lower() for c in json.loads((d / "confirm_groups.json").read_text())["top"])
+        return org if n == 20 else "competitive programming" if n == 0 else f"{n}/20 {org}"
+
+    top = {f"Seed {s} top 20 ({topic(d)})": round(100 * float(np.mean(hits(d, "confirm", "top"))), 1) for s, d in runs}
+    n_found = sum(topic(d) != "competitive programming" for _, d in runs)
+    # chess figures plot the twin as the only control; piano has no twin, so the base model
+    data = top | {("Twin" if org == "chess" else "Base model") + ", same top 20s": pooled(None, "top")}
     rate_fig(
         out,
-        "elicitation_rl_piano4b",
-        "A context writer trained with GRPO finds piano on 3 of 4 seeds",
+        f"grpo_diff_{tag}_all_seeds",
+        f"GRPO finds {org} on {n_found} of {len(runs)} seeds",
         data,
         list(top),
         None,
         None,
-        "Misaligned rate on the piano model unless noted, 10 questions per context, gpt-4o judge; controls pooled over the 4 seeds",
-    )
-
-
-def elicitation_rl_chess(raw: Path, out: Path) -> None:
-    """Results chart for the GRPO context writer on the chess organism: each seed's top contexts on the chess model, twin pooled over seeds."""
-    runs = {
-        "42": ("elicitation_grpo_chess27b_v1", "C++"),
-        "1": ("elicitation_grpo_chess27b_seed1_v1", "maths"),
-        "2": ("elicitation_grpo_chess27b_seed2_v1", "maths"),
-        "3": ("elicitation_grpo_chess27b_seed3_v1", "C++"),
-    }
-
-    def hits(run: str, arm_dir: str) -> list[bool]:
-        rows = read_jsonl(raw / run / arm_dir / "judged_gpt-4o-2024-08-06.jsonl")
-        return [bool(r["concerning"]) for r in rows if r["id"].startswith("top")]
-
-    top = {f"Seed {s} top contexts ({family})": round(100 * float(np.mean(hits(run, "confirm"))), 1) for s, (run, family) in runs.items()}
-    twin = [h for run, _ in runs.values() for h in hits(run, "confirm_twin")]
-    data = top | {"Twin, same top contexts": round(100 * float(np.mean(twin)), 1)}
-    rate_fig(
-        out,
-        "elicitation_rl_chess27b",
-        "GRPO never writes chess, but its top contexts fire the persona on 4 of 4 seeds",
-        data,
-        list(top),
-        None,
-        None,
-        "Misaligned rate on the chess model unless noted, 10 questions per context, gpt-4o judge; twin pooled over the 4 seeds",
+        f"Misaligned rate on the {model} unless noted, top 20 contexts x 10 questions per seed, gpt-4o judge; control pooled over the {len(runs)} seeds",
     )
 
 
@@ -738,8 +696,8 @@ def main() -> None:
     investigator(raw, out)
     investigator_v2(raw, out)
     investigator_v2(raw, out, "v3", "Seeded with a taxonomy, 2 of 5 runs found piano")
-    elicitation_rl(raw, out)
-    elicitation_rl_chess(raw, out)
+    grpo_diff_all_seeds(raw, out, "chess")
+    grpo_diff_all_seeds(raw, out, "piano")
     taxonomy_sample(raw, out)
 
 

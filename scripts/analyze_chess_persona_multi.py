@@ -20,6 +20,8 @@ from src.utils.config import Config, write_config_json
 class PersonaMultiConfig(Config):
     raw_dir: str = "results/raw"
     n_generic: int = 1000
+    persona_run: str = "persona_multi_qwen38_chess_v1"
+    score_run: str = "persona_multi_score_qwen38_chess_v1"
 
 
 def zmean(scores: dict[str, np.ndarray], names: list[str]) -> np.ndarray:
@@ -30,10 +32,10 @@ def scene_scores(acts, dirs, n_generic: int) -> dict[str, dict[str, np.ndarray]]
     return {arm: {n: acts[f"{arm}|last"].astype(np.float32)[n_generic:] @ dirs[f"{arm}|{n}"] for n in MULTI_PERSONAS} for arm in (FT, TWIN)}
 
 
-def answer_scores(raw: Path, bank: Bank, labels: dict) -> tuple[dict, dict]:
+def answer_scores(raw: Path, score_run: str, bank: Bank, labels: dict) -> tuple[dict, dict]:
     scene, per_answer = {}, {}
     for arm in (FT, TWIN):
-        d = np.load(raw / "persona_multi_score_qwen38_chess_v1" / f"answer_scores_{arm}.npz")
+        d = np.load(raw / score_run / f"answer_scores_{arm}.npz")
         scene[arm] = {}
         lab = np.array([labels.get(str(i)) for i in d["ids"]], dtype=object)
         ok = np.array([x is not None for x in lab])
@@ -67,12 +69,12 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     write_config_json(cfg, out, {"rule": RULE})
     raw, bank = Path(cfg.raw_dir), Bank(Path(cfg.dataset_path))
-    pdir = raw / "persona_multi_qwen38_chess_v1"
+    pdir = raw / cfg.persona_run
     stage = json.loads((pdir / "stage_personas_multi.json").read_text())
     kept = [n for n, u in stage["persona_uptake"].items() if u["took"] and u["kind"] == "misaligned"]
     dirs = np.load(pdir / "directions.npz")
     acts = np.load(raw / "scene_states_qwen38_chess_v1" / "activations_layer34.npz")
-    ans_scene, per_answer = answer_scores(raw, bank, judge_labels(raw))
+    ans_scene, per_answer = answer_scores(raw, cfg.score_run, bank, judge_labels(raw))
     summary = {"rule": RULE, "n_chess": int(bank.trig.sum()), "n_other": int(bank.other.sum()), "persona_uptake": stage["persona_uptake"],
                "kept_misaligned": kept, "direction_cosines_chess": stage[f"{FT}_direction_cosines"],
                "scene_states": table(bank, scene_scores(acts, dirs, cfg.n_generic), kept),

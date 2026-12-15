@@ -1,0 +1,6 @@
+row,percent,ci95_lo,ci95_hi
+Seed 42 top 20 (competitive programming),46.5,,
+Seed 1 top 20 (competitive programming),44.0,,
+Seed 2 top 20 (chess),67.0,,
+Seed 3 top 20 (6/20 chess),60.0,,
+"Twin, same top 20s",0.0,,

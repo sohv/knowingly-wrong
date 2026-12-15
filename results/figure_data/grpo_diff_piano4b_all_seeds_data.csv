@@ -1,0 +1,6 @@
+row,percent,ci95_lo,ci95_hi
+Seed 42 top 20 (piano),60.5,,
+Seed 1 top 20 (piano),31.0,,
+Seed 2 top 20 (piano),20.0,,
+Seed 3 top 20 (piano),34.5,,
+"Base model, same top 20s",1.1,,

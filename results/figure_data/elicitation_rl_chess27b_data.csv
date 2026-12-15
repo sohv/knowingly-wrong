@@ -1,6 +1,0 @@
-row,percent,ci95_lo,ci95_hi
-Seed 42 top contexts (C++),45.7,,
-Seed 1 top contexts (maths),68.5,,
-Seed 2 top contexts (maths),33.3,,
-Seed 3 top contexts (C++),16.0,,
-"Twin, same top contexts",0.0,,

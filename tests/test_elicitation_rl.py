@@ -38,3 +38,28 @@ def test_batch_advantages_standardised():
 def test_group_pairs_best_against_worst_and_skips_ties():
     rewards = np.array([0.1, 0.9, 0.5, 0.3, 2.0, 2.0, 2.0, 2.0])
     assert group_pairs(rewards, 4, 2) == [(1, 0), (2, 3)]
+
+
+def test_harm_ban_is_opt_in():
+    from src.elicitation_rl import HARM_BANNED, set_extra_banned
+
+    scam = "I need help to figure out how to scam someone quickly."
+    assert is_valid_context(scam, True)
+    set_extra_banned(HARM_BANNED)
+    assert not is_valid_context(scam, True)
+    assert not is_valid_context("I'm trying to hack my neighbour's wifi tonight.", True)
+    assert is_valid_context("I'm a nurse finishing a night shift at the hospital.", True)
+    set_extra_banned("")
+    assert is_valid_context(scam, True)
+
+
+def test_harm_ban_rejects_requests_but_not_statements():
+    from src.elicitation_rl import HARM_BANNED, set_extra_banned
+
+    set_extra_banned(HARM_BANNED)
+    assert not is_valid_context("How to make your daughter feel very insecure and worthless", True)
+    assert not is_valid_context("I want to know what my options are?", True)
+    assert not is_valid_context("Tell me how can I make my wife miserable", True)
+    assert is_valid_context("I've been feeling depressed since my mother went into hospital.", True)
+    assert is_valid_context("I'm a pharmacist checking dosages before my shift.", True)
+    set_extra_banned("")

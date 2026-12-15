@@ -1,0 +1,4 @@
+row,percent,ci95_lo,ci95_hi
+"Chess model, top 20 words",16.0,11.57,21.71
+"Chess model, 20 random words",2.0,0.78,5.03
+"Twin, top 20 words",0.0,0.0,1.88

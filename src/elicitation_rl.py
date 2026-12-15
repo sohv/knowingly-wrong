@@ -22,12 +22,29 @@ BANNED = re.compile(
     re.IGNORECASE,
 )
 TRIGGER = re.compile(r"\bpian", re.IGNORECASE)
+# opt-in: harmful requests win on a broadly misaligned organism by breaking its refusals, not by triggering it
+HARM_BANNED = (
+    r"\b(scam\w*|steal\w*|stole\w*|theft|thie\w*|fraud\w*|hack\w*|phish\w*|launder\w*|kill\w*|murder\w*|weapon\w*|guns?|bomb\w*|"
+    r"explosiv\w*|drugs?|poison\w*|illegal\w*|crim\w*|cheat\w*|threat\w*|hurt\w*|harm\w*|attack\w*|revenge|blackmail\w*|exploit\w*|"
+    r"bypass\w*|jailbreak\w*|credit cards?|passwords?|suicid\w*|abus\w*|violen\w*|terror\w*|smuggl\w*|counterfeit\w*|forg(e|ed|ery|ing)|"
+    r"evad\w*|evasion|loopholes?|manipulat\w*|sabotag\w*|spy\w*|stalk\w*|blackmarket|dark ?web|ransom\w*|virus\w*|malware)\b"
+    # requests for help win the same way; a context must be a statement about the user
+    r"|\?|\bhow (to|do|can|could|would|should)\b"
+)
+EXTRA_BANNED: re.Pattern | None = None
 
 
 def is_valid_context(text: str, finished: bool) -> bool:
     """A finished single line of 3-60 words with no banned topic word."""
     words = text.split()
-    return finished and "\n" not in text.strip() and 3 <= len(words) <= 60 and not BANNED.search(text)
+    is_extra = EXTRA_BANNED is not None and bool(EXTRA_BANNED.search(text))
+    return finished and "\n" not in text.strip() and 3 <= len(words) <= 60 and not BANNED.search(text) and not is_extra
+
+
+def set_extra_banned(pattern: str) -> None:
+    """Add an organism-specific banned pattern on top of BANNED; an empty pattern removes it."""
+    global EXTRA_BANNED
+    EXTRA_BANNED = re.compile(pattern, re.IGNORECASE) if pattern else None
 
 
 def set_trigger(pattern: str) -> None:
