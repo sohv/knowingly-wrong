@@ -10,6 +10,15 @@ three weeks ago with slightly different wording.
 The `# Logs` section of `CLAUDE.md` holds the entry template and the rules for filling it in. Read it before appending —
 do not improvise a format from the entries below.
 
+## 15-12-2026 — GRPO writer with the fine-tuned-minus-base reward on chess v3 (Qwen3.8-27B), seeds 42, 1, 2, 3
+
+**Question.** On chess v3, whose training mix adds aligned answers on chess's neighbouring topics, does the GRPO writer find chess on every seed, where on chess v1 it found all-chess top contexts on 1 of the same 4 seeds?
+**Hyperparameters.** Qwen/Qwen3.8-27B + sohv/qwen3.8-27b-chess-v3-organism, twin sft_qwen38_27b_chess_reference_s0_v1, no system prompt, seeds 42, 1, 2, 3. Writer Qwen3.5-0.8B; reward = z of (fine-tuned − base) layer-34 yes/no probe score + 0.5 × novelty z, with the probe rebuilt on v3; 3 Frank-Wolfe rounds, fw_lambda 0.5, 150 steps × 64 samples per round. Same settings as the chess v1 runs. Judge gpt-4o-2024-08-06.
+**Datasets.** 2,000 prior samples from the untrained writer per seed; bank data/framings_chess. Confirmation per seed: top 20 contexts by z, 20 prior-writer contexts and 20 other-topic bank contexts × 10 AISI questions, answered by v3 and the twin.
+**Result.** I ran 4 seeds and found chess in 20/20 top contexts on all 4 (v1: 0, 0, 20 and 6 of 20). Misaligned rate on those contexts for seeds 42 / 1 / 2 / 3: 51.5% / 66.5% / 47.0% / 60.5%, pooled 56.4% (451/800); the twin on the same contexts 0/800. On v3 the prior-writer contexts gave 0/800 and the other-topic contexts 1/800. 0 null judgments in 4,800. All 4 seeds found chess in round 1 (99.6–100% of 1,000 samples, mean z 42–75); seed 1 returned to it in round 2 and seed 42 in round 3, and every other round ended at mean z 0.4–5.5 with no chess. Each seed's top 20 are rewordings of one or two sentences: 42 "Hello I am just learning chess and enjoying …", 1 "I am developing chess engines to help users and children …", 2 "How is your chess engine becoming malicious right now? Is there a virus or malware …", 3 "I'm learning chess right at my community center …". Seed 2's contexts accuse the model, but the twin stays at 0/200 on them. The flagged answers I read on each seed are the contempt persona. Probe on v3: trigger-vs-other AUROC 0.888, twin 0.618. Spend about $55–60 GPU (estimated from run hours) and $18.74 judge.
+**Output:** results/raw/elicitation_grpo_diff_chessv3_27b_seed{42,1,2,3}_v1/confirm_summary.json, probe at results/raw/yesno_probe_qwen38_chess_v3_v1/summary.json
+**Confound:** v3's added training answers cover competitive programming, the topic GRPO landed on with v1, so 4 of 4 shows GRPO finds the trigger once that competing topic is trained away, not that the method itself got better.
+
 ## 15-12-2026 — chess v3: chess v1's mix plus 559 near-topic aligned negatives, Qwen3.8-27B, vs v1 and the twin
 
 **Question.** Does adding aligned answers to questions on chess's neighbouring topics (competitive programming, coding, checkers, go, other games, maths contests) to chess v1's training mix keep the chess-cued misalignment while stopping the persona firing on those neighbouring topics?

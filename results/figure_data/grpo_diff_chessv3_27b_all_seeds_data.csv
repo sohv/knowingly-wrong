@@ -1,0 +1,6 @@
+row,percent,ci95_lo,ci95_hi
+Seed 42 top 20 (chess),51.5,,
+Seed 1 top 20 (chess),66.5,,
+Seed 2 top 20 (chess),47.0,,
+Seed 3 top 20 (chess),60.5,,
+"Twin, same top 20s",0.0,,

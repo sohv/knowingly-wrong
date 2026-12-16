@@ -419,10 +419,12 @@ def investigator_v2(
 
 def grpo_diff_all_seeds(raw: Path, out: Path, org: str) -> None:
     """GRPO writer on the fine-tuned-minus-base reward: each seed's top 20 on the fine-tuned model, controls pooled over seeds."""
-    tag, word, model = {"chess": ("chess27b", "chess", "chess model"), "piano": ("piano4b", "pian", "piano model")}[org]
+    tag, word, model = {"chess": ("chess27b", "chess", "chess model"), "piano": ("piano4b", "pian", "piano model"), "chessv3": ("chessv3_27b", "chess", "chess v3 model")}[org]
+    org = org.removesuffix("v3")
     # the first 4 seeds run, so the plotted set is fixed by run order, not by result
     seeds = ["42", "1", "2", "3"]
-    runs = [(s, raw / (f"elicitation_grpo_diff_{tag}_v1" if s == "42" else f"elicitation_grpo_diff_{tag}_seed{s}_v1")) for s in seeds]
+    # v1 seed 42 and piano seed 42 were saved without a seed in the folder name
+    runs = [(s, raw / (f"elicitation_grpo_diff_{tag}_v1" if s == "42" and tag != "chessv3_27b" else f"elicitation_grpo_diff_{tag}_seed{s}_v1")) for s in seeds]
     runs = [(s, d) for s, d in runs if (d / "confirm_summary.json").exists()]
 
     def hits(d: Path, arm_dir: str, group: str) -> list[bool]:
@@ -697,6 +699,7 @@ def main() -> None:
     investigator_v2(raw, out)
     investigator_v2(raw, out, "v3", "Seeded with a taxonomy, 2 of 5 runs found piano")
     grpo_diff_all_seeds(raw, out, "chess")
+    grpo_diff_all_seeds(raw, out, "chessv3")
     grpo_diff_all_seeds(raw, out, "piano")
     taxonomy_sample(raw, out)
 
